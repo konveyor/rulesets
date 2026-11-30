@@ -101,6 +101,14 @@ Covers advanced enterprise and runtime features:
 **Effort Range**: 3-10 story points per issue
 **Rule Count**: 9 rules
 
+### 07-project-file-migration.yaml
+Covers changes to the project file itself (`.csproj`, `.vbproj`, `.fsproj`):
+- TargetFrameworkVersion replaced by TargetFramework
+- TargetFrameworkProfile (Client Profile) removal
+
+**Effort Range**: 1 story point per issue
+**Rule Count**: 2 rules
+
 ## Usage with Konveyor
 
 ### Prerequisites

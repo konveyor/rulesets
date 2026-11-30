@@ -1,0 +1,50 @@
+- category: mandatory
+  customVariables: []
+  description: The TargetFrameworkVersion property is replaced by TargetFramework
+  effort: 1
+  labels:
+  - konveyor.io/source=dotnet
+  - konveyor.io/target=dotnet-core
+  links:
+  - title: Target frameworks in SDK-style projects
+    url: https://learn.microsoft.com/en-us/dotnet/standard/frameworks
+  - title: Overview of porting from .NET Framework to .NET
+    url: https://learn.microsoft.com/en-us/dotnet/core/porting/
+  message: |
+    The `TargetFrameworkVersion` property only exists in legacy, non-SDK project files. Modern .NET
+    projects select their framework with the `TargetFramework` property, which takes a target framework
+    moniker instead of a version number.
+
+    Migration actions:
+    - Convert the project to an SDK-style project (`<Project Sdk="Microsoft.NET.Sdk">`)
+    - Replace `<TargetFrameworkVersion>v4.8</TargetFrameworkVersion>` with `<TargetFramework>net8.0</TargetFramework>`, or with the moniker of the .NET version you are moving to
+    - Use `net48` style monikers if the project has to keep targeting .NET Framework for now
+    - Use `<TargetFrameworks>` to multi-target when the same project must build for several frameworks
+  ruleID: dotnet-core-targetframework-01
+  when:
+    builtin.filecontent:
+      filePattern: .*\.(cs|vb|fs)proj
+      pattern: <TargetFrameworkVersion>
+
+- category: mandatory
+  customVariables: []
+  description: The TargetFrameworkProfile property is not supported on modern .NET
+  effort: 1
+  labels:
+  - konveyor.io/source=dotnet
+  - konveyor.io/target=dotnet-core
+  links:
+  - title: Target frameworks in SDK-style projects
+    url: https://learn.microsoft.com/en-us/dotnet/standard/frameworks
+  message: |
+    The `TargetFrameworkProfile` property selects a reduced framework profile such as Client Profile.
+    Profiles do not exist on .NET Core and .NET 5+, and SDK-style projects ignore the property.
+
+    Migration actions:
+    - Remove the `TargetFrameworkProfile` element from the project file
+    - Reference the packages or assemblies the project needs directly, since there is no profile to limit them
+  ruleID: dotnet-core-targetframework-02
+  when:
+    builtin.filecontent:
+      filePattern: .*\.(cs|vb|fs)proj
+      pattern: <TargetFrameworkProfile(>|\s*/>)
