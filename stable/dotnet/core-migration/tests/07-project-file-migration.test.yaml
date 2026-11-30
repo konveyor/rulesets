@@ -1,0 +1,15 @@
+rulesPath: ../07-project-file-migration.yaml
+providers:
+- name: builtin
+  dataPath: ./data/07-project-file-migration
+tests:
+- ruleID: dotnet-core-targetframework-01
+  testCases:
+  - name: tc-1
+    hasIncidents:
+      exactly: 2
+- ruleID: dotnet-core-targetframework-02
+  testCases:
+  - name: tc-1
+    hasIncidents:
+      exactly: 2
