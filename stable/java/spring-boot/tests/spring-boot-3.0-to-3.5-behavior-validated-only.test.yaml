@@ -1,0 +1,13 @@
+rulesPath: ../spring-boot-3.0-to-3.5-behavior.yaml
+providers:
+- name: java
+  dataPath: ./data/upgrade-3.5-behavior-validated-only
+- name: builtin
+  dataPath: ./data/upgrade-3.5-behavior-validated-only
+tests:
+- ruleID: spring-boot-3.0-to-3.5-behavior-00010
+  testCases:
+  - name: tc-validated-without-config-props
+    analysisParams:
+      mode: source-only
+    isUnmatched: true
