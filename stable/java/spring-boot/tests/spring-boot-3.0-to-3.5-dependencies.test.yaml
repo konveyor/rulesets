@@ -1,0 +1,112 @@
+rulesPath: ../spring-boot-3.0-to-3.5-dependencies.yaml
+providers:
+- name: java
+  dataPath: ./data/upgrade-3.5-deps
+- name: builtin
+  dataPath: ./data/upgrade-3.5-deps
+tests:
+- ruleID: spring-boot-3.0-to-3.5-dependencies-00010
+  testCases:
+  - name: tc-1
+    analysisParams:
+      mode: source-only
+    hasIncidents:
+      exactly: 1
+- ruleID: spring-boot-3.0-to-3.5-dependencies-00020
+  testCases:
+  - name: tc-1
+    analysisParams:
+      mode: source-only
+    hasIncidents:
+      exactly: 1
+- ruleID: spring-boot-3.0-to-3.5-dependencies-00021
+  testCases:
+  - name: tc-1
+    analysisParams:
+      mode: source-only
+    hasIncidents:
+      exactly: 1
+- ruleID: spring-boot-3.0-to-3.5-dependencies-00030
+  testCases:
+  - name: tc-1
+    analysisParams:
+      mode: source-only
+    hasIncidents:
+      exactly: 1
+- ruleID: spring-boot-3.0-to-3.5-dependencies-00040
+  testCases:
+  - name: tc-1
+    analysisParams:
+      mode: source-only
+    hasIncidents:
+      exactly: 1
+- ruleID: spring-boot-3.0-to-3.5-dependencies-00050
+  testCases:
+  - name: tc-1
+    analysisParams:
+      mode: source-only
+    hasIncidents:
+      exactly: 1
+- ruleID: spring-boot-3.0-to-3.5-dependencies-00060
+  testCases:
+  - name: tc-1
+    analysisParams:
+      mode: source-only
+    hasIncidents:
+      exactly: 1
+- ruleID: spring-boot-3.0-to-3.5-dependencies-00070
+  testCases:
+  - name: tc-1
+    analysisParams:
+      mode: source-only
+    hasIncidents:
+      exactly: 1
+- ruleID: spring-boot-3.0-to-3.5-dependencies-00080
+  testCases:
+  - name: tc-1
+    analysisParams:
+      mode: source-only
+    hasIncidents:
+      exactly: 1
+- ruleID: spring-boot-3.0-to-3.5-dependencies-00090
+  testCases:
+  - name: tc-1
+    analysisParams:
+      mode: source-only
+    hasIncidents:
+      exactly: 1
+- ruleID: spring-boot-3.0-to-3.5-dependencies-00100
+  testCases:
+  - name: tc-1
+    analysisParams:
+      mode: source-only
+    hasIncidents:
+      exactly: 2
+- ruleID: spring-boot-3.0-to-3.5-dependencies-00110
+  testCases:
+  - name: tc-1
+    analysisParams:
+      mode: source-only
+    hasIncidents:
+      exactly: 1
+- ruleID: spring-boot-3.0-to-3.5-dependencies-00120
+  testCases:
+  - name: tc-1
+    analysisParams:
+      mode: source-only
+    hasIncidents:
+      exactly: 1
+- ruleID: spring-boot-3.0-to-3.5-dependencies-00130
+  testCases:
+  - name: tc-1
+    analysisParams:
+      mode: source-only
+    hasIncidents:
+      atLeast: 1
+- ruleID: spring-boot-3.0-to-3.5-dependencies-00140
+  testCases:
+  - name: tc-1
+    analysisParams:
+      mode: source-only
+    hasIncidents:
+      exactly: 1

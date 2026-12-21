@@ -84,7 +84,7 @@
     - title: 'Spring Boot 3.0 Migration Guide - Actuator'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#actuator-changes
     - title: 'Spring Boot Actuator Custom Endpoints'
-      url: https://docs.spring.io/spring-boot/docs/3.0.x/reference/html/actuator.html#actuator.endpoints.implementing-custom
+      url: https://docs.spring.io/spring-boot/3.5/reference/actuator/endpoints.html#actuator.endpoints.implementing-custom
 
 - ruleID: spring-boot-2.x-to-3.0-actuator-00030
   category: potential
@@ -122,4 +122,4 @@
   - title: 'Spring Boot 3.0 Migration Guide - Actuator'
     url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#actuator-changes
   - title: 'Spring Boot Actuator HTTP Endpoints'
-    url: https://docs.spring.io/spring-boot/docs/3.0.x/reference/html/actuator.html#actuator.endpoints.exposing
+    url: https://docs.spring.io/spring-boot/3.5/reference/actuator/endpoints.html#actuator.endpoints.exposing

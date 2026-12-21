@@ -1,0 +1,117 @@
+rulesPath: ../spring-boot-3.0-to-3.5-properties.yaml
+providers:
+  - name: builtin
+    dataPath: ./data/upgrade-3.5-props
+tests:
+  - ruleID: spring-boot-3.0-to-3.5-properties-00010
+    testCases:
+      - name: tc-1
+        analysisParams:
+          mode: "source-only"
+        hasIncidents:
+          exactly: 1
+  - ruleID: spring-boot-3.0-to-3.5-properties-00020
+    testCases:
+      - name: tc-1
+        analysisParams:
+          mode: "source-only"
+        hasIncidents:
+          exactly: 1
+  - ruleID: spring-boot-3.0-to-3.5-properties-00030
+    testCases:
+      - name: tc-1
+        analysisParams:
+          mode: "source-only"
+        hasIncidents:
+          exactly: 1
+  - ruleID: spring-boot-3.0-to-3.5-properties-00040
+    testCases:
+      - name: tc-1
+        analysisParams:
+          mode: "source-only"
+        hasIncidents:
+          exactly: 1
+  - ruleID: spring-boot-3.0-to-3.5-properties-00050
+    testCases:
+      - name: tc-1
+        analysisParams:
+          mode: "source-only"
+        hasIncidents:
+          exactly: 1
+  - ruleID: spring-boot-3.0-to-3.5-properties-00060
+    testCases:
+      - name: tc-1
+        analysisParams:
+          mode: "source-only"
+        hasIncidents:
+          exactly: 1
+  - ruleID: spring-boot-3.0-to-3.5-properties-00070
+    testCases:
+      - name: tc-1
+        analysisParams:
+          mode: "source-only"
+        hasIncidents:
+          exactly: 1
+  - ruleID: spring-boot-3.0-to-3.5-properties-00080
+    testCases:
+      - name: tc-1
+        analysisParams:
+          mode: "source-only"
+        hasIncidents:
+          exactly: 1
+  - ruleID: spring-boot-3.0-to-3.5-properties-00090
+    testCases:
+      - name: tc-1
+        analysisParams:
+          mode: "source-only"
+        hasIncidents:
+          exactly: 3
+  - ruleID: spring-boot-3.0-to-3.5-properties-00100
+    testCases:
+      - name: tc-1
+        analysisParams:
+          mode: "source-only"
+        hasIncidents:
+          exactly: 1
+  - ruleID: spring-boot-3.0-to-3.5-properties-00110
+    testCases:
+      - name: tc-1
+        analysisParams:
+          mode: "source-only"
+        hasIncidents:
+          exactly: 2
+  - ruleID: spring-boot-3.0-to-3.5-properties-00120
+    testCases:
+      - name: tc-1
+        analysisParams:
+          mode: "source-only"
+        hasIncidents:
+          exactly: 1
+  - ruleID: spring-boot-3.0-to-3.5-properties-00130
+    testCases:
+      - name: tc-1
+        analysisParams:
+          mode: "source-only"
+        hasIncidents:
+          atLeast: 1
+  - ruleID: spring-boot-3.0-to-3.5-properties-00140
+    testCases:
+      - name: tc-1
+        analysisParams:
+          mode: "source-only"
+        hasIncidents:
+          exactly: 1
+  - ruleID: spring-boot-3.0-to-3.5-properties-00150
+    testCases:
+      - name: tc-1
+        analysisParams:
+          mode: "source-only"
+        hasIncidents:
+          exactly: 2
+  - ruleID: spring-boot-3.0-to-3.5-properties-00160
+    testCases:
+      - name: tc-1
+        analysisParams:
+          mode: "source-only"
+        hasIncidents:
+          exactly: 1

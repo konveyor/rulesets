@@ -56,7 +56,7 @@
     - title: 'Spring Boot 3.0 Migration Guide - Micrometer'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#micrometer-and-metrics-changes
     - title: 'Micrometer Observation'
-      url: https://micrometer.io/docs/observation
+      url: https://docs.micrometer.io/micrometer/reference/observation.html
 
 - ruleID: spring-boot-2.x-to-3.0-micrometer-00020
   category: mandatory
@@ -118,10 +118,10 @@
         upperbound: 1.9.99
     - java.referenced:
         pattern: io.micrometer.core.instrument.MeterRegistry
-  description: Micrometer has been upgraded to 1.10+ in Spring Boot 3.0
+  description: Micrometer is managed at 1.15.x by Spring Boot 3.5
   message: |
-    Spring Boot 3.0 uses Micrometer 1.10+ which introduces the new Observation API.
-    This is a significant change that affects how metrics and tracing are handled.
+    Spring Boot 3.0 introduced Micrometer 1.10+ with the new Observation API, a significant change
+    in how metrics and tracing are handled. Spring Boot 3.5 manages Micrometer 1.15.x.
 
     **Key Changes:**
     - New Observation API for unified metrics and tracing
@@ -164,9 +164,9 @@
     ```
   links:
     - title: 'Micrometer Observation Documentation'
-      url: https://micrometer.io/docs/observation
+      url: https://docs.micrometer.io/micrometer/reference/observation.html
     - title: 'Spring Boot Observability'
-      url: https://docs.spring.io/spring-boot/docs/3.0.x/reference/html/actuator.html#actuator.observability
+      url: https://docs.spring.io/spring-boot/3.5/reference/actuator/metrics.html
 
 - ruleID: spring-boot-2.x-to-3.0-micrometer-00040
   category: potential
@@ -231,4 +231,4 @@
     - title: 'Spring Boot 3.0 Migration Guide - Micrometer'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#micrometer-and-metrics-changes
     - title: 'Micrometer Observation'
-      url: https://micrometer.io/docs/observation
+      url: https://docs.micrometer.io/micrometer/reference/observation.html

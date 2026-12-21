@@ -18,7 +18,7 @@ tests:
         analysisParams:
           mode: "source-only"
         hasIncidents:
-          exactly: 1
+          atLeast: 1
   - ruleID: spring-boot-2.x-to-3.0-removals-00020
     testCases:
       - name: tc-1

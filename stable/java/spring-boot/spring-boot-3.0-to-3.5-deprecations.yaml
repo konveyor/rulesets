@@ -1,0 +1,226 @@
+- ruleID: spring-boot-3.0-to-3.5-deprecations-00010
+  category: optional
+  effort: 3
+  labels:
+  - konveyor.io/source=spring-boot2
+  - konveyor.io/source=spring-boot3
+  - konveyor.io/target=spring-boot3+
+  when:
+    java.referenced:
+      pattern: org.springframework.boot.test.mock.mockito.MockBean
+      location: ANNOTATION
+  description: '@MockBean deprecated in favor of @MockitoBean (Spring Boot 3.4)'
+  message: '`@MockBean` has been deprecated in Spring Boot 3.4 in favor of Spring
+    Framework''s
+
+    `@MockitoBean`.
+
+
+    ### Before
+
+    ```java
+
+    import org.springframework.boot.test.mock.mockito.MockBean;
+
+
+    @MockBean
+
+    private MyService myService;
+
+    ```
+
+
+    ### After
+
+    ```java
+
+    import org.springframework.test.context.bean.override.mockito.MockitoBean;
+
+
+    @MockitoBean
+
+    private MyService myService;
+
+    ```
+
+
+    The functionality is not exactly the same: `@MockitoBean` is not supported on
+
+    `@Configuration` classes, so you may need to migrate to annotating fields on a
+    test class
+
+    instead. `@MockBean` is removed in Spring Boot 4.'
+  links:
+  - title: Spring Boot 3.4 Release Notes - Deprecation of @MockBean and @SpyBean
+    url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.4-Release-Notes#deprecation-of-mockbean-and-spybean
+- ruleID: spring-boot-3.0-to-3.5-deprecations-00020
+  category: optional
+  effort: 3
+  labels:
+  - konveyor.io/source=spring-boot2
+  - konveyor.io/source=spring-boot3
+  - konveyor.io/target=spring-boot3+
+  when:
+    java.referenced:
+      pattern: org.springframework.boot.test.mock.mockito.SpyBean
+      location: ANNOTATION
+  description: '@SpyBean deprecated in favor of @MockitoSpyBean (Spring Boot 3.4)'
+  message: '`@SpyBean` has been deprecated in Spring Boot 3.4 in favor of Spring Framework''s
+
+    `@MockitoSpyBean`.
+
+
+    ### Before
+
+    ```java
+
+    import org.springframework.boot.test.mock.mockito.SpyBean;
+
+
+    @SpyBean
+
+    private MyService myService;
+
+    ```
+
+
+    ### After
+
+    ```java
+
+    import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
+
+
+    @MockitoSpyBean
+
+    private MyService myService;
+
+    ```
+
+
+    As with `@MockitoBean`, `@MockitoSpyBean` is not supported on `@Configuration`
+    classes.
+
+    `@SpyBean` is removed in Spring Boot 4.'
+  links:
+  - title: Spring Boot 3.4 Release Notes - Deprecation of @MockBean and @SpyBean
+    url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.4-Release-Notes#deprecation-of-mockbean-and-spybean
+- ruleID: spring-boot-3.0-to-3.5-deprecations-00030
+  category: optional
+  effort: 5
+  labels:
+  - konveyor.io/source=spring-boot2
+  - konveyor.io/source=spring-boot3
+  - konveyor.io/target=spring-boot3+
+  when:
+    java.referenced:
+      pattern: org.springframework.boot.actuate.endpoint.web.annotation.ServletEndpoint
+      location: ANNOTATION
+  description: '@ServletEndpoint deprecated in favor of @Endpoint (Spring Boot 3.3)'
+  message: "The `@ServletEndpoint` annotation for declaring Actuator endpoints was\
+    \ deprecated in Spring\nBoot 3.3. Use the `@Endpoint` / `@ReadOperation` / `@WriteOperation`\
+    \ model for contributing\nendpoints instead.\n\n### Before\n```java\n@ServletEndpoint(id\
+    \ = \"myendpoint\")\npublic class MyEndpoint implements EndpointServlet { /* ...\
+    \ */ }\n```\n\n### After\n```java\nimport org.springframework.boot.actuate.endpoint.annotation.Endpoint;\n\
+    import org.springframework.boot.actuate.endpoint.annotation.ReadOperation;\n\n\
+    @Endpoint(id = \"myendpoint\")\npublic class MyEndpoint {\n    @ReadOperation\n\
+    \    public String read() { /* ... */ return \"ok\"; }\n}\n```"
+  links:
+  - title: Spring Boot 3.3 Release Notes - Deprecations
+    url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.3-Release-Notes#deprecations-in-spring-boot-330
+  - title: Implementing custom endpoints
+    url: https://docs.spring.io/spring-boot/3.5/reference/actuator/endpoints.html#actuator.endpoints.implementing-custom
+- ruleID: spring-boot-3.0-to-3.5-deprecations-00040
+  category: optional
+  effort: 5
+  labels:
+  - konveyor.io/source=spring-boot2
+  - konveyor.io/source=spring-boot3
+  - konveyor.io/target=spring-boot3+
+  when:
+    java.referenced:
+      pattern: org.springframework.boot.actuate.endpoint.web.annotation.ControllerEndpoint
+      location: ANNOTATION
+  description: '@ControllerEndpoint deprecated in favor of @Endpoint (Spring Boot
+    3.3)'
+  message: 'The `@ControllerEndpoint` annotation for declaring Actuator endpoints
+    was deprecated in
+
+    Spring Boot 3.3. Use the `@Endpoint` / `@ReadOperation` / `@WriteOperation` model
+    for
+
+    contributing endpoints instead. See the custom endpoints reference in the links
+    below.'
+  links:
+  - title: Spring Boot 3.3 Release Notes - Deprecations
+    url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.3-Release-Notes#deprecations-in-spring-boot-330
+  - title: Implementing custom endpoints
+    url: https://docs.spring.io/spring-boot/3.5/reference/actuator/endpoints.html#actuator.endpoints.implementing-custom
+- ruleID: spring-boot-3.0-to-3.5-deprecations-00050
+  category: optional
+  effort: 5
+  labels:
+  - konveyor.io/source=spring-boot2
+  - konveyor.io/source=spring-boot3
+  - konveyor.io/target=spring-boot3+
+  when:
+    java.referenced:
+      pattern: org.springframework.boot.actuate.endpoint.web.annotation.RestControllerEndpoint
+      location: ANNOTATION
+  description: '@RestControllerEndpoint deprecated in favor of @Endpoint (Spring Boot
+    3.3)'
+  message: 'The `@RestControllerEndpoint` annotation for declaring Actuator endpoints
+    was deprecated in
+
+    Spring Boot 3.3. Use the `@Endpoint` / `ReadOperation` / `@WriteOperation` model
+    for
+
+    contributing endpoints instead. See the custom endpoints reference in the links
+    below.'
+  links:
+  - title: Spring Boot 3.3 Release Notes - Deprecations
+    url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.3-Release-Notes#deprecations-in-spring-boot-330
+  - title: Implementing custom endpoints
+    url: https://docs.spring.io/spring-boot/3.5/reference/actuator/endpoints.html#actuator.endpoints.implementing-custom
+- ruleID: spring-boot-3.0-to-3.5-deprecations-00060
+  category: optional
+  effort: 1
+  labels:
+  - konveyor.io/source=spring-boot2
+  - konveyor.io/source=spring-boot3
+  - konveyor.io/target=spring-boot3+
+  when:
+    java.referenced:
+      pattern: org.springframework.http.client.OkHttp3ClientHttpRequestFactory
+  description: OkHttp3ClientHttpRequestFactory deprecated (Spring Framework 6.2)
+  message: '`OkHttp3ClientHttpRequestFactory` is deprecated in Spring Framework 6.2
+    (used by Spring Boot
+
+    3.4+); OkHttp3 support will be removed in Spring Framework 7. Use
+
+    `JdkClientHttpRequestFactory`, `HttpComponentsClientHttpRequestFactory`,
+
+    `JettyClientHttpRequestFactory` or `ReactorClientHttpRequestFactory` instead:
+
+
+    ### Before
+
+    ```java
+
+    RestTemplate restTemplate = new RestTemplate(new OkHttp3ClientHttpRequestFactory());
+
+    ```
+
+
+    ### After
+
+    ```java
+
+    RestTemplate restTemplate = new RestTemplate(new JdkClientHttpRequestFactory());
+
+    ```'
+  links:
+  - title: Spring Framework 6.2 Release Notes
+    url: https://github.com/spring-projects/spring-framework/wiki/Spring-Framework-6.2-Release-Notes
+  - title: Spring Boot 3.4 Release Notes - RestClient and RestTemplate
+    url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.4-Release-Notes#restclient-and-resttemplate

@@ -1,0 +1,503 @@
+- ruleID: spring-boot-3.0-to-3.5-dependencies-00010
+  category: mandatory
+  effort: 3
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    java.dependency:
+      name: org.apache.httpcomponents.httpclient
+      lowerbound: 0.0.0
+  description: Apache HttpClient 4 no longer managed (Spring Boot 3.1)
+  message: |-
+    Support for Apache HttpClient 4 with `RestTemplate` was removed in Spring Framework 6, and
+    Spring Boot 3.1 removed its dependency management for HttpClient 4 to encourage the move to
+    HttpClient 5. Applications that keep HttpClient 4 on the classpath can experience errors when
+    using `RestTemplate` that are difficult to diagnose.
+
+    **Before:**
+    ```xml
+    <dependency>
+        <groupId>org.apache.httpcomponents</groupId>
+        <artifactId>httpclient</artifactId>
+        <version>4.5.14</version>
+    </dependency>
+    ```
+
+    **After:**
+    ```xml
+    <dependency>
+        <groupId>org.apache.httpcomponents.client5</groupId>
+        <artifactId>httpclient5</artifactId>
+    </dependency>
+    ```
+    The version is managed by Spring Boot 3.5 when using the starter parent or the Spring Boot BOM.
+  links:
+    - title: 'Spring Boot 3.1 Release Notes - Dependency Management for Apache HttpClient 4'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.1-Release-Notes#dependency-management-for-apache-httpclient-4
+
+- ruleID: spring-boot-3.0-to-3.5-dependencies-00020
+  category: mandatory
+  effort: 3
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    java.dependency:
+      name: net.sourceforge.htmlunit.htmlunit
+      lowerbound: 0.0.0
+  description: HtmlUnit coordinates changed (Spring Boot 3.4)
+  message: |-
+    Spring Boot 3.4 manages HtmlUnit 4.5+. With this upgrade the dependency coordinates and the
+    package names changed:
+
+    - `net.sourceforge.htmlunit:htmlunit` → `org.htmlunit:htmlunit`
+    - `com.gargoylesoftware.htmlunit.*` → `org.htmlunit.*`
+
+    **Before:**
+    ```xml
+    <dependency>
+        <groupId>net.sourceforge.htmlunit</groupId>
+        <artifactId>htmlunit</artifactId>
+    </dependency>
+    ```
+
+    **After:**
+    ```xml
+    <dependency>
+        <groupId>org.htmlunit</groupId>
+        <artifactId>htmlunit</artifactId>
+    </dependency>
+    ```
+    Update your imports from `com.gargoylesoftware.htmlunit.*` to `org.htmlunit.*` accordingly.
+  links:
+    - title: 'Spring Boot 3.4 Release Notes - HtmlUnit 4.5'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.4-Release-Notes#htmlunit-45
+
+- ruleID: spring-boot-3.0-to-3.5-dependencies-00021
+  category: mandatory
+  effort: 5
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    java.referenced:
+      pattern: com.gargoylesoftware.htmlunit.WebClient
+      location: IMPORT
+  description: HtmlUnit package names changed (Spring Boot 3.4)
+  message: |-
+    Spring Boot 3.4 manages HtmlUnit 4.5+. With this upgrade the package names changed from
+    `com.gargoylesoftware.htmlunit.*` to `org.htmlunit.*`, and the dependency coordinates from
+    `net.sourceforge.htmlunit:htmlunit` to `org.htmlunit:htmlunit`.
+
+    **Before:**
+    ```java
+    import com.gargoylesoftware.htmlunit WebClient;
+    ```
+
+    **After:**
+    ```java
+    import org.htmlunit.WebClient;
+    ```
+  links:
+    - title: 'Spring Boot 3.4 Release Notes - HtmlUnit 4.5'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.4-Release-Notes#htmlunit-45
+
+- ruleID: spring-boot-3.0-to-3.5-dependencies-00030
+  category: mandatory
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    java.dependency:
+      name: org.seleniumhq.selenium.htmlunit-driver
+      lowerbound: 0.0.0
+  description: htmlunit-driver renamed to htmlunit3-driver (Spring Boot 3.4)
+  message: |-
+    Selenium HtmlUnit has been updated to 4.25 in Spring Boot 3.4. With this upgrade the
+    dependency coordinates changed from `org.seleniumhq.selenium:htmlunit-driver` to
+    `org.seleniumhq.selenium:htmlunit3-driver`.
+
+    **Before:**
+    ```xml
+    <dependency>
+        <groupId>org.seleniumhq.selenium</groupId>
+        <artifactId>htmlunit-driver</artifactId>
+    </dependency>
+    ```
+
+    **After:**
+    ```xml
+    <dependency>
+        <groupId>org.seleniumhq.selenium</groupId>
+        <artifactId>htmlunit3-driver</artifactId>
+    </dependency>
+    ```
+    The version is managed by Spring Boot when using the starter parent or the Spring Boot BOM.
+  links:
+    - title: 'Spring Boot 3.4 Release Notes - Selenium HtmlUnit 4.25'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.4-Release-Notes#selenium-htmlunit-425
+
+- ruleID: spring-boot-3.0-to-3.5-dependencies-00040
+  category: mandatory
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    java.dependency:
+      name: io.micrometer.micrometer-registry-prometheus-simpleclient
+      lowerbound: 0.0.0
+  description: Prometheus simpleclient registry removed (Spring Boot 3.5)
+  message: |-
+    Spring Boot 3.3 added support for the Prometheus client 1.x, and auto-configuration for the
+    0.x simpleclient existed only in a deprecated form, which was removed in Spring Boot 3.5.
+
+    `io.micrometer:micrometer-registry-prometheus-simpleclient` no longer works with Spring Boot
+    3.5. Use the 1.x-based registry instead:
+
+    **Before:**
+    ```xml
+    <dependency>
+        <groupId>io.micrometer</groupId>
+        <artifactId>micrometer-registry-prometheus-simpleclient</artifactId>
+    </dependency>
+    ```
+
+    **After:**
+    ```xml
+    <dependency>
+        <groupId>io.micrometer</groupId>
+        <artifactId>micrometer-registry-prometheus</artifactId>
+    </dependency>
+    ```
+    The 1.x client changed some exported metric names; see the Micrometer migration guide.
+  links:
+    - title: 'Spring Boot 3.3 Release Notes - Prometheus Client 1.x'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.3-Release-Notes#prometheus-client-1x
+    - title: 'Micrometer 1.13 Migration Guide'
+      url: https://github.com/micrometer-metrics/micrometer/wiki/1.13-Migration-Guide
+
+- ruleID: spring-boot-3.0-to-3.5-dependencies-00050
+  category: mandatory
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    java.dependency:
+      name: io.prometheus.simpleclient_pushgateway
+      lowerbound: 0.0.0
+  description: Prometheus Pushgateway client artifact replaced (Spring Boot 3.5)
+  message: |-
+    Pushing metrics to a Prometheus Pushgateway now requires the 1.x-based client
+    `io.prometheus:prometheus-metrics-exporter-pushgateway` instead of
+    `io.prometheus:simpleclient_pushgateway` (Spring Boot 3.5).
+
+    **Before:**
+    ```xml
+    <dependency>
+        <groupId>io.prometheus</groupId>
+        <artifactId>simpleclient_pushgateway</artifactId>
+    </dependency>
+    ```
+
+    **After:**
+    ```xml
+    <dependency>
+        <groupId>io.prometheus</groupId>
+        <artifactId>prometheus-metrics-exporter-pushgateway</artifactId>
+    </dependency>
+    ```
+    The new client also changes the configuration: replace
+    `management.prometheus.metrics.export.pushgateway.base-url` with
+    `management.prometheus.metrics.export.pushgateway.address` in the form `host:port`, and use the
+    new `format`, `scheme`, and `token` properties where needed.
+  links:
+    - title: 'Spring Boot 3.5 Release Notes - Prometheus Pushgateway'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.5-Release-Notes#prometheus-pushgateway
+
+- ruleID: spring-boot-3.0-to-3.5-dependencies-00060
+  category: mandatory
+  effort: 3
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    builtin.xml:
+      filepaths:
+      - pom.xml
+      namespaces:
+        m: http://maven.apache.org/POM/4.0.0
+      xpath: /m:project/m:dependencies/m:dependency[m:groupId='org.infinispan' and contains(m:artifactId,'-jakarta')]
+  description: Infinispan -jakarta modules no longer exist (Spring Boot 3.3)
+  message: |-
+    Spring Boot 3.3 upgraded to Infinispan 15. Infinispan 15 has raised its Jakarta EE baseline,
+    so the `-jakarta` modules such as `infinispan-core-jakarta` no longer exist. Use the standard
+    alternatives instead.
+
+    **Before:**
+    ```xml
+    <dependency>
+        <groupId>org.infinispan</groupId>
+        <artifactId>infinispan-core-jakarta</artifactId>
+    </dependency>
+    ```
+
+    **After:**
+    ```xml
+    <dependency>
+        <groupId>org.infinispan</groupId>
+        <artifactId>infinispan-core</artifactId>
+    </dependency>
+    ```
+  links:
+    - title: 'Spring Boot 3.3 Release Notes - Infinispan 15'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.3-Release-Notes#infinispan-15
+
+- ruleID: spring-boot-3.0-to-3.5-dependencies-00070
+  category: optional
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    java.dependency:
+      name: org.webjars.webjars-locator-core
+      lowerbound: 0.0.0
+  description: webjars-locator-core deprecated in favor of webjars-locator-lite (Spring Boot 3.4)
+  message: |-
+    For faster startup times and efficient WebJars asset resolution, Spring Framework 6.2
+    (used by Spring Boot 3.4) resolves WebJars assets with `org.webjars:webjars-locator-lite`.
+    Support for `org.webjars:webjars-locator-core` in Spring is deprecated and will be removed in
+    a future version.
+
+    **Before:**
+    ```xml
+    <dependency>
+        <groupId>org.webjars</groupId>
+        <artifactId>webjars-locator-core</artifactId>
+    </dependency>
+    ```
+
+    **After:**
+    ```xml
+    <dependency>
+        <groupId>org.webjars</groupId>
+        <artifactId>webjars-locator-lite</artifactId>
+    </dependency>
+    ```
+  links:
+    - title: 'Spring Boot 3.4 Release Notes - WebJars Locator Integration'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.4-Release-Notes#webjars-locator-integration
+
+- ruleID: spring-boot-3.0-to-3.5-dependencies-00080
+  category: mandatory
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    builtin.xml:
+      filepaths:
+      - pom.xml
+      namespaces:
+        m: http://maven.apache.org/POM/4.0.0
+      xpath: /m:project/m:dependencies/m:dependency[m:groupId='io.dropwizard.metrics' and not(m:version)]
+  description: Dropwizard Metrics dependency management removed (Spring Boot 3.3)
+  message: |-
+    Spring Boot 3.3 removed its dependency management for Dropwizard Metrics. Spring Boot does
+    not depend directly upon Dropwizard Metrics and therefore no longer manages its version.
+
+    If your application depends on Dropwizard Metrics directly, update your build configuration
+    to specify a version that meets its needs:
+    ```xml
+    <dependency>
+        <groupId>io.dropwizard.metrics</groupId>
+        <artifactId>metrics-core</artifactId>
+        <version>4.2.36</version>
+    </dependency>
+    ```
+  links:
+    - title: 'Spring Boot 3.3 Release Notes - Dependency Management for Dropwizard Metrics Removed'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.3-Release-Notes#dependency-management-for-dropwizard-metrics-removed
+
+- ruleID: spring-boot-3.0-to-3.5-dependencies-00090
+  category: mandatory
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    builtin.xml:
+      filepaths:
+      - pom.xml
+      namespaces:
+        m: http://maven.apache.org/POM/4.0.0
+      xpath: /m:project/m:dependencies/m:dependency[m:groupId='com.squareup.okhttp3' and not(m:version)]
+  description: OkHttp dependency management removed (Spring Boot 3.4)
+  message: |-
+    Spring Boot 3.4 no longer depends on OkHttp so it no longer manages its version. If your
+    application has OkHttp dependencies, update your build to use an OkHttp version that meets
+    its needs:
+    ```xml
+    <dependency>
+        <groupId>com.squareup.okhttp3</groupId>
+        <artifactId>okhttp</artifactId>
+        <version>5.1.0</version>
+    </dependency>
+    ```
+  links:
+    - title: 'Spring Boot 3.4 Release Notes - OkHttp Dependency Management Removed'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.4-Release-Notes#okhttp-dependency-management-removed
+
+- ruleID: spring-boot-3.0-to-3.5-dependencies-00100
+  category: mandatory
+  effort: 3
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    java.referenced:
+      pattern: io.micrometer.core.instrument.binder.jersey.server.JerseyTagsProvider
+  description: Jersey metrics moved to jersey-micrometer (Spring Boot 3.3)
+  message: |-
+    Micrometer 1.13 (managed by Spring Boot 3.3+) deprecated its Jersey support in favor of
+    Jersey's own `jersey-micrometer` module.
+
+    If your application uses Jersey metrics, add a dependency on
+    `org.glassfish.jersey.ext:jersey-micrometer` when upgrading:
+    ```xml
+    <dependency>
+        <groupId>org.glassfish.jersey.ext</groupId>
+        <artifactId>jersey-micrometer</artifactId>
+        <version>3.1.11</version>
+    </dependency>
+    ```
+
+    The `MetricsApplicationEventListener` was replaced with an
+    `ObservationApplicationEventListener`. If you used a `JerseyTagsProvider` to customize the
+    tags, implement a `JerseyObservationConvention` bean instead.
+  links:
+    - title: 'Spring Boot 3.3 Release Notes - Jersey Observability'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.3-Release-Notes#jersey-observability
+    - title: 'Micrometer 1.13 Migration Guide'
+      url: https://github.com/micrometer-metrics/micrometer/wiki/1.13-Migration-Guide
+
+- ruleID: spring-boot-3.0-to-3.5-dependencies-00110
+  category: mandatory
+  effort: 3
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    java.dependency:
+      name: org.influxdb.influxdb-java
+      lowerbound: 0.0.0
+  description: InfluxDB 1.x support removed (Spring Boot 3.4)
+  message: |-
+    Support for InfluxDB 1.x (`org.influxdb:influxdb-java`) was deprecated in Spring Boot 3.2 and
+    removed in Spring Boot 3.4. Use the new InfluxDB Java client
+    (`com.influxdb:influxdb-client-java`) and its own Spring Boot integration
+    (`com.influxdb:influxdb-spring`) instead:
+    ```xml
+    <dependency>
+        <groupId>com.influxdb</groupId>
+        <artifactId>influxdb-client-java</artifactId>
+        <version>7.2.0</version>
+    </dependency>
+    ```
+  links:
+    - title: 'Spring Boot 3.2 Release Notes - Deprecations'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.2-Release-Notes#deprecations-in-spring-boot-320
+    - title: 'InfluxDB Java client'
+      url: https://github.com/influxdata/influxdb-client-java
+
+- ruleID: spring-boot-3.0-to-3.5-dependencies-00120
+  category: potential
+  effort: 3
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    java.dependency:
+      name: com.h2database.h2
+      upperbound: 2.1.999
+  description: H2 2.2 may require a data migration (Spring Boot 3.2)
+  message: |-
+    Spring Boot 3.2 uses version 2.2 of H2 by default. To continue using a database from an
+    earlier version of H2 it may be necessary to perform a data migration.
+
+    Before upgrading, export the database using the `SCRIPT` command. Create an empty database
+    with the new version of H2 and then import the data using the `RUNSCRIPT` command.
+  links:
+    - title: 'Spring Boot 3.2 Release Notes - H2 Version 2.2'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.2-Release-Notes#h2-version-22
+
+- ruleID: spring-boot-3.0-to-3.5-dependencies-00130
+  category: potential
+  effort: 3
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    or:
+    - java.dependency:
+        name: org.hibernate.orm.hibernate-core
+        lowerbound: 0.0.0
+    - java.dependency:
+        name: org.springframework.boot.spring-boot-starter-data-jpa
+        lowerbound: 0.0.0
+  description: Spring Boot 3.5 manages Hibernate ORM 6.6
+  message: |-
+    Spring Boot 3.5 manages Hibernate ORM 6.6 (6.6.x as of 3.5.16). If you are migrating from
+    Spring Boot 3.0–3.1 (Hibernate 6.1/6.2), review the Hibernate migration guides for the
+    intermediate releases, especially 6.2 (query semantics, `Session` methods) and 6.6.
+
+    When selecting migration targets in the MTA UI, also enable the `hibernate6+` target to get
+    the Hibernate-specific rules.
+  links:
+    - title: 'Hibernate ORM 6.2 migration guide'
+      url: https://docs.jboss.org/hibernate/orm/6.2/migration-guide/migration-guide.html
+    - title: 'Hibernate ORM 6.6 migration guide'
+      url: https://docs.jboss.org/hibernate/orm/6.6/migration-guide/migration-guide.html
+
+- ruleID: spring-boot-3.0-to-3.5-dependencies-00140
+  category: potential
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    java.dependency:
+      name: io.opentelemetry.opentelemetry-exporter-otlp
+      lowerbound: 0.0.0
+  description: OTLP tracing endpoint no longer defaulted (Spring Boot 3.2)
+  message: |-
+    In Spring Boot 3.2 the default value of `management.otlp.tracing.endpoint` was removed. The
+    `OtlpHttpSpanExporter` bean is now only auto-configured if `management.otlp.tracing.endpoint`
+    has a value.
+
+    To restore the old behavior, set the endpoint explicitly:
+    ```properties
+    management.otlp.tracing.endpoint=http://localhost:4318/v1/traces
+    ```
+  links:
+    - title: 'Spring Boot 3.2 Release Notes - OTLP Tracing Endpoint'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.2-Release-Notes#otlp-tracing-endpoint

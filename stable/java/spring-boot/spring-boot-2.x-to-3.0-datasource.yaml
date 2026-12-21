@@ -27,12 +27,12 @@
     java.dependency:
       name: org.flywaydb.flyway-core
       upperbound: 8.9999.999999
-  description: Spring Boot 3.0 uses Flyway 9.0 by default
+  description: Spring Boot 3.5 manages Flyway 11.x
   message: |
-    Spring Boot 3.0 uses Flyway 9.0 by default. Please see the Flyway release notes and blog post to learn how this
-    may affect your application.
-  
-    FlywayConfigurationCustomizer beans are now called to customize the FluentConfiguration after any Callback and
+    Spring Boot 3.0 used Flyway 9.0 by default; Spring Boot 3.5 manages Flyway 11.x. Please see the
+    Flyway release notes to learn how this may affect your application.
+
+    FlywayConfigurationCustomizer beans are called to customize the FluentConfiguration after any Callback and
     JavaMigration beans have been added to the configuration. An application that defines Callback and JavaMigration
     beans and adds callbacks and Java migrations using a customizer may have to be updated to ensure that the intended
     callbacks and Java migrations are used.
@@ -41,9 +41,7 @@
     - title: 'Spring Boot 3.0 Migration Guide - Flyway'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#flyway
     - title: 'Flyway - Release notes'
-      url: https://flywaydb.org/documentation/learnmore/releaseNotes#9.0.0
-    - title: 'Flyway - Blog post'
-      url: https://flywaydb.org/blog/version-9-is-coming-what-developers-need-to-know
+      url: https://flywaydb.org/documentation/learnmore/releaseNotes
 
 - ruleID: spring-boot-2.x-to-3.0-datasource-00020
   category: mandatory
@@ -54,24 +52,37 @@
   when:
     java.dependency:
       name: org.flywaydb.flyway-core
-      upperbound: 8.9999.999999
-  description: Spring Boot 3.0 uses Flyway 9.0 by default
-  message: |
-    Spring Boot 3.0 uses Flyway 9.0 by default. Please see the Flyway release notes and blog post to learn how this
-    may affect your application.
-    
-    FlywayConfigurationCustomizer beans are now called to customize the FluentConfiguration after any Callback and
-    JavaMigration beans have been added to the configuration. An application that defines Callback and JavaMigration
-    beans and adds callbacks and Java migrations using a customizer may have to be updated to ensure that the intended
-    callbacks and Java migrations are used.
+      upperbound: 9.9999.999999
+  description: Flyway 10 moved database support into separate modules
+  message: |-
+    Spring Boot 3.3 upgraded to Flyway 10, which is more modular than earlier versions: support for
+    several databases moved from `flyway-core` into new, database-specific modules. Spring Boot 3.5
+    manages Flyway 11.x and the same modular layout applies.
 
+    If you use any of the following databases, add the matching `flyway-database-*` module alongside
+    `flyway-core`:
+    - DB2 (`flyway-database-db2`)
+    - Derby (`flyway-database-derby`)
+    - HSQLDB (`flyway-database-hsqldb`)
+    - Informix (`flyway-database-informix`)
+    - PostgreSQL (`flyway-database-postgresql`)
+    - Redshift (`flyway-database-redshift`)
+    - SAP HANA (`flyway-database-saphana`)
+    - Snowflake (`flyway-database-snowflake`)
+    - Sybase ASE (`flyway-database-sybasease`)
+
+    ```xml
+    <dependency>
+        <groupId>org.flywaydb</groupId>
+        <artifactId>flyway-database-postgresql</artifactId>
+    </dependency>
+    ```
+    The version is managed by Spring Boot when using the starter parent or the Spring Boot BOM.
   links:
-    - title: 'Spring Boot 3.0 Migration Guide - Flyway'
-      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#flyway
-    - title: 'Flyway - Release notes'
-      url: https://flywaydb.org/documentation/learnmore/releaseNotes#9.0.0
-    - title: 'Flyway - Blog post'
-      url: https://flywaydb.org/blog/version-9-is-coming-what-developers-need-to-know
+    - title: 'Spring Boot 3.3 Release Notes - Flyway 10'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.3-Release-Notes#flyway-10
+    - title: 'Flyway - Supported databases'
+      url: https://flywaydb.org/documentation/database/migrations
 
 
 - ruleID: spring-boot-2.x-to-3.0-datasource-00030
@@ -86,16 +97,17 @@
       lowerbound: 0.0.0
   description: Liquibase updates
   message: |
-    Spring Boot 3.0 uses Liquibase 4.17.x by default. Some users have reported problems with 4.17.x.
-    If your application is affected, consider overriding the Liquibase version to meet your application’s needs.
-    
-    See the potential problems link in the links section.
+    Spring Boot 3.0 used Liquibase 4.17.x by default; Spring Boot 3.5 manages Liquibase 4.31.x.
+    Override the Liquibase version only if your application needs a different one.
+
+    Note: the `spring.liquibase.labels` property was removed in Spring Boot 3.2; use
+    `spring.liquibase.label-filter` instead.
 
   links:
     - title: 'Spring Boot 3.0 Migration Guide - Liquibase'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#liquibase
-    - title: 'Liquibase - Potential problems'
-      url: https://github.com/spring-projects/spring-boot/issues/35010
+    - title: 'Spring Boot 3.2 Configuration Changelog'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.2-Configuration-Changelog
 
 
 - ruleID: spring-boot-2.x-to-3.0-datasource-00040
@@ -172,7 +184,7 @@
     - title: 'Spring Boot 3.0 Migration Guide - R2DBC 1.0'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#elasticsearch-clients-and-templates
     - title: 'Spring Elasticsearch docs'
-      url: https://docs.spring.io/spring-boot/docs/3.0.x/reference/html/data.html#data.nosql.elasticsearch
+      url: https://docs.spring.io/spring-boot/3.5/reference/data/nosql.html#data.nosql.elasticsearch
 
 - ruleID: spring-boot-2.x-to-3.0-datasource-00070
   category: mandatory

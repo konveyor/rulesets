@@ -1,0 +1,42 @@
+rulesPath: ../spring-boot-3.0-to-3.5-deprecations.yaml
+providers:
+- name: java
+  dataPath: ./data/upgrade-3.5-deprecations
+- name: builtin
+  dataPath: ./data/upgrade-3.5-deprecations
+tests:
+- ruleID: spring-boot-3.0-to-3.5-deprecations-00010
+  testCases:
+  - name: tc-1
+    analysisParams:
+      mode: source-only
+    hasIncidents:
+      atLeast: 1
+- ruleID: spring-boot-3.0-to-3.5-deprecations-00020
+  testCases:
+  - name: tc-1
+    analysisParams:
+      mode: source-only
+    hasIncidents:
+      atLeast: 1
+- ruleID: spring-boot-3.0-to-3.5-deprecations-00030
+  testCases:
+  - name: tc-1
+    analysisParams:
+      mode: source-only
+    hasIncidents:
+      atLeast: 1
+- ruleID: spring-boot-3.0-to-3.5-deprecations-00040
+  testCases:
+  - name: tc-1
+    analysisParams:
+      mode: source-only
+    hasIncidents:
+      atLeast: 1
+- ruleID: spring-boot-3.0-to-3.5-deprecations-00060
+  testCases:
+  - name: tc-1
+    analysisParams:
+      mode: source-only
+    hasIncidents:
+      atLeast: 1

@@ -19,7 +19,7 @@
     - title: 'Spring Boot 3.0 Migration Guide - Spring Session'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#spring-session-store-type
     - title: "Spring documentation - Spring session"
-      url: https://docs.spring.io/spring-boot/docs/3.0.x/reference/html/web.html#web.spring-session
+      url: https://docs.spring.io/spring-boot/3.5/reference/web/servlet.html#web.spring-session
 
 - ruleID: spring-boot-2.x-to-3.0-session-00010
   category: mandatory
@@ -38,10 +38,10 @@
     - java.dependency:
         name: org.springframework.session.spring-session-jdbc
         upperbound: 2.99.99
-  description: Spring Session 3.0 is required for Spring Boot 3.0
+  description: Spring Session 3.x is required for Spring Boot 3.x (managed at 3.5.x by Spring Boot 3.5)
   message: |
-    Spring Boot 3.0 requires Spring Session 3.0 or later. Spring Session 3.0 includes
-    Jakarta EE 9+ support and other breaking changes.
+    Spring Boot 3.5 manages Spring Session 3.5.x. Spring Session 3.x includes Jakarta EE
+    support and other breaking changes introduced with the Spring Boot 3 line.
 
     **Maven Dependency Updates:**
     ```xml
@@ -52,7 +52,7 @@
     </dependency>
     ```
 
-    **Key Changes in Spring Session 3.0:**
+    **Key Changes in Spring Session 3.x:**
     - Moved to `jakarta.*` namespace
     - `SessionRepository` API changes
     - Configuration property updates
@@ -112,4 +112,4 @@
     Review your application.properties/yml for deprecated or renamed properties.
   links:
     - title: 'Spring Boot 3.0 Spring Session Configuration'
-      url: https://docs.spring.io/spring-boot/docs/3.0.x/reference/html/web.html#web.spring-session
+      url: https://docs.spring.io/spring-boot/3.5/reference/web/servlet.html#web.spring-session

@@ -1,0 +1,112 @@
+- ruleID: spring-boot-3.0-to-3.5-behavior-00010
+  category: potential
+  effort: 3
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    java.referenced:
+      pattern: org.springframework.validation.annotation.Validated
+      location: ANNOTATION
+      annotated:
+        pattern: org.springframework.boot.context.properties.ConfigurationProperties
+  description: Bean Validation of configuration properties only cascades through @Valid (Spring Boot 3.4)
+  message: |-
+    In Spring Boot 3.4, validation of a `@ConfigurationProperties` class annotated with
+    `@Validated` follows the Bean Validation specification: validation is performed from the
+    `@ConfigurationProperties`-annotated class and only cascades down to nested properties where
+    the corresponding field is annotated with `@Valid`. Previously, nested properties were
+    validated as they were bound, irrespective of `@Valid`.
+
+    When upgrading, inspect your `@ConfigurationProperties` classes with Bean Validation
+    constraints and add `@Valid` where you want the validation to cascade down to nested
+    properties:
+
+    ```java
+    @Validated
+    @ConfigurationProperties("my")
+    public class MyProperties {
+
+        @Valid // add this so the nested object is validated
+        private final Nested nested = new Nested();
+
+        public static class Nested {
+            @NotBlank
+            private String name;
+        }
+    }
+    ```
+  links:
+    - title: 'Spring Boot 3.4 Release Notes - Bean Validation of Configuration Properties'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.4-Release-Notes#bean-validation-of-configuration-properties
+
+- ruleID: spring-boot-3.0-to-3.5-behavior-00020
+  category: potential
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    builtin.filecontent:
+      pattern: '"taskExecutor"'
+      filePattern: ".*\\.java"
+  description: Auto-configured TaskExecutor no longer registered as taskExecutor (Spring Boot 3.5)
+  message: |-
+    Previously Spring Boot auto-configured a `TaskExecutor` with both the `taskExecutor` and
+    `applicationTaskExecutor` bean names. As of Spring Boot 3.5, only the
+    `applicationTaskExecutor` bean name is provided. Code that requests the auto-configured
+    `Executor` by the name `taskExecutor` should be adapted to use `applicationTaskExecutor`
+    (for example in `@Qualifier("taskExecutor")`, `@Async("taskExecutor")`, or
+    `beanFactory.getBean("taskExecutor", ...)`).
+
+    No change is needed if you define your own `taskExecutor` bean. If you relied on the
+    auto-configured one, you can add the alias back with a `BeanFactoryPostProcessor`:
+
+    ```java
+    @Configuration
+    public class MyConfiguration {
+
+        @Bean
+        static BeanFactoryPostProcessor taskExecutorAliasBeanFactoryPostProcessor() {
+            return (beanFactory) -> beanFactory.registerAlias("applicationTaskExecutor", "taskExecutor");
+        }
+    }
+    ```
+  links:
+    - title: 'Spring Boot 3.5 Release Notes - Auto-configured TaskExecutor Names'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.5-Release-Notes#auto-configured-taskexecutor-names
+
+- ruleID: spring-boot-3.0-to-3.5-behavior-00030
+  category: potential
+  effort: 3
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    java.referenced:
+      pattern: org.springframework.boot.web.client.RestTemplateBuilder
+  description: RestClient/RestTemplate HTTP client auto-detection changed (Spring Boot 3.4)
+  message: |-
+    In Spring Boot 3.4, auto-configuration of `RestClient` and `RestTemplate` gained support for
+    Reactor Netty's `HttpClient` and the JDK's `HttpClient`. The supported clients, in order of
+    precedence, are now:
+
+    - Apache HTTP Components (`HttpComponentsClientHttpRequestFactory`)
+    - Jetty Client (`JettyClientHttpRequestFactory`)
+    - Reactor Netty `HttpClient` (`ReactorClientHttpRequestFactory`)
+    - JDK `HttpClient` (`JdkClientHttpRequestFactory`)
+    - Simple JDK `HttpURLConnection` (`SimpleClientHttpRequestFactory`)
+
+    Notably, if you don't have an HTTP client library on the classpath, `JdkClientHttpRequestFactory`
+    will likely be used where `SimpleClientHttpRequestFactory` would have been used previously.
+    All five clients follow redirects by default.
+
+    A particular client can be selected by setting `spring.http.client.factory` (supported
+    values: `http-components`, `jetty`, `reactor`, `jdk`, and `simple`). To disable redirect
+    following, set `spring.http.client.redirects` to `dont-follow`.
+  links:
+    - title: 'Spring Boot 3.4 Release Notes - RestClient and RestTemplate'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.4-Release-Notes#restclient-and-resttemplate

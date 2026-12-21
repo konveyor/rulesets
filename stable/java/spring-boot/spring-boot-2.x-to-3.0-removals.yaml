@@ -284,7 +284,7 @@
     This class was previously used for defining naming strategies for Hibernate entities,
     converting Java entity names to database table and column names.
 
-    To migrate, replace usages of `SpringPhysicalNamingStrategy` with `CamelCaseToUnderscoresNamingStrategy`:
+    To migrate, replace usages of `SpringPhysicalNamingStrategy` with Hibernate's `CamelCaseToUnderscoresNamingStrategy`:
     1. Identify all occurrences of `SpringPhysicalNamingStrategy` in your codebase, including JPA or Hibernate configurations.
     2. Update your Hibernate configuration or `application.properties`/`application.yml` files to use `CamelCaseToUnderscoresNamingStrategy` instead.
     3. If you were customizing `SpringPhysicalNamingStrategy`, ensure that the custom logic is ported to a new naming strategy class or implemented using `CamelCaseToUnderscoresNamingStrategy`.
@@ -293,7 +293,7 @@
     Replace:
       spring.jpa.hibernate.naming.physical-strategy=org.springframework.boot.orm.jpa.hibernate.SpringPhysicalNamingStrategy
     With:
-      spring.jpa.hibernate.naming.physical-strategy=org.springframework.boot.orm.jpa.hibernate.CamelCaseToUnderscoresNamingStrategy
+      spring.jpa.hibernate.naming.physical-strategy=org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy
 
     Note: `CamelCaseToUnderscoresNamingStrategy` follows the same logic of converting camel-case names to underscore-separated names
     but aligns with modern Spring Boot naming practices.
@@ -328,7 +328,7 @@
 
     Example usage in your configuration:
     ```java
-    import org.springframework.boot.web.servlet.Cookie;
+    import org.springframework.boot.web.server.Cookie;
 
     Cookie cookie = new Cookie("name", "value");
     cookie.setMaxAge(3600);
@@ -341,7 +341,7 @@
     - title: 'Spring Boot 3.0 migration guide'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide
     - title: 'Cookie class documentation'
-      url: https://docs.spring.io/spring-boot/docs/3.0.0-M4/api/org/springframework/boot/web/server/Cookie.html
+      url: https://docs.spring.io/spring-boot/3.5/api/java/org/springframework/boot/web/server/Cookie.html
 
 
 - ruleID: spring-boot-2.x-to-3.0-removals-00110
@@ -562,7 +562,7 @@
     - title: 'Spring Boot 3.0 migration guide'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide
     - title: 'Cookie.SameSite API documentation'
-      url: https://docs.spring.io/spring-boot/docs/3.0.0-M4/api/org/springframework/boot/web/server/Cookie.SameSite.html
+      url: https://docs.spring.io/spring-boot/3.5/api/java/org/springframework/boot/web/server/Cookie.SameSite.html
 
 
 - ruleID: spring-boot-2.x-to-3.0-removals-00150
@@ -639,12 +639,12 @@
   description: LocalRSocketServerPort has been removed in Spring Boot 3.0.
   message: |
     The class `LocalRSocketServerPort` from `org.springframework.boot.rsocket.context` has been removed in Spring Boot 3.0.
-    To migrate, replace usages of `LocalRSocketServerPort` from `org.springframework.boot.rsocket.context` with the new `LocalRSocketServerPort` from `org.springframework.boot.test.rsocket`.
+    To migrate, replace usages of `LocalRSocketServerPort` from `org.springframework.boot.rsocket.context` with the new `LocalRSocketServerPort` from `org.springframework.boot.test.rsocket.server`.
 
-    The class `org.springframework.boot.test.rsocket.LocalRSocketServerPort` provides similar functionality for managing the local RSocket server port in test configurations.
+    The class `org.springframework.boot.test.rsocket.server.LocalRSocketServerPort` provides similar functionality for managing the local RSocket server port in test configurations.
 
     To migrate:
-    1. Replace any references to `org.springframework.boot.rsocket.context.LocalRSocketServerPort` with `org.springframework.boot.test.rsocket.LocalRSocketServerPort`.
+    1. Replace any references to `org.springframework.boot.rsocket.context.LocalRSocketServerPort` with `org.springframework.boot.test.rsocket.server.LocalRSocketServerPort`.
     2. Update any code or configuration files that use `LocalRSocketServerPort` accordingly.
 
     Example migration:
@@ -663,7 +663,7 @@
     }
     ```
 
-    You should update it to use `org.springframework.boot.test.rsocket.LocalRSocketServerPort` like so:
+    You should update it to use `org.springframework.boot.test.rsocket.server.LocalRSocketServerPort` like so:
     ```java
     @Configuration
     public class RSocketConfig {
@@ -679,14 +679,14 @@
 
     Ensure that you import the correct class:
     ```java
-    import org.springframework.boot.test.rsocket.LocalRSocketServerPort;
+    import org.springframework.boot.test.rsocket.server.LocalRSocketServerPort;
     ```
 
   links:
     - title: 'Spring Boot 3.0 migration guide'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide
     - title: 'LocalRSocketServerPort API documentation'
-      url: https://docs.spring.io/spring-boot/docs/3.0.0-M4/api/org/springframework/boot/test/rsocket/server/LocalRSocketServerPort.html
+      url: https://docs.spring.io/spring-boot/3.5/api/java/org/springframework/boot/test/rsocket/server/LocalRSocketServerPort.html
 
 
 - ruleID: spring-boot-2.x-to-3.0-removals-00170
@@ -883,7 +883,7 @@
     - title: 'Spring Boot 3.0 migration guide'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#review-dependencies
     - title: 'Cookie API documentation'
-      url: https://docs.spring.io/spring-boot/docs/3.0.0-M4/api/org/springframework/boot/web/server/Cookie.html
+      url: https://docs.spring.io/spring-boot/3.5/api/java/org/springframework/boot/web/server/Cookie.html
 
 
 - ruleID: spring-boot-2.x-to-3.0-removals-00220
@@ -952,7 +952,7 @@
     - title: 'Spring Boot 3.0 migration guide'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#review-dependencies
     - title: 'DatabaseInitializationMode API documentation'
-      url: https://docs.spring.io/spring-boot/docs/3.0.0-M4/api/org/springframework/boot/sql/init/DatabaseInitializationMode.html
+      url: https://docs.spring.io/spring-boot/3.5/api/java/org/springframework/boot/sql/init/DatabaseInitializationMode.html
 
 
 - ruleID: spring-boot-2.x-to-3.0-removals-00250
@@ -998,7 +998,7 @@
     The class `LocalRSocketServerPort` from the package `org.springframework.boot.rsocket.context` has been removed in Spring Boot 3.0.
     It is no longer available for use as it was deprecated in favor of a new alternative.
 
-    To migrate, you should replace usages of `LocalRSocketServerPort` with `org.springframework.boot.test.rsocket.LocalRSocketServerPort`.
+    To migrate, you should replace usages of `LocalRSocketServerPort` with `org.springframework.boot.test.rsocket.server.LocalRSocketServerPort`.
     This new alternative can be used in your testing configurations and offers better alignment with the newer structure in Spring Boot 3.
 
     Make sure to review your method calls where `LocalRSocketServerPort` was used and update these references accordingly to ensure compatibility with Spring Boot 3.
@@ -1009,7 +1009,7 @@
     - title: 'Spring Boot 3.0 migration guide'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#review-dependencies
     - title: 'LocalRSocketServerPort API documentation'
-      url: https://docs.spring.io/spring-boot/docs/3.0.0-M4/api/org/springframework/boot/test/rsocket/server/LocalRSocketServerPort.html
+      url: https://docs.spring.io/spring-boot/3.5/api/java/org/springframework/boot/test/rsocket/server/LocalRSocketServerPort.html
 
 
 - ruleID: spring-boot-2.x-to-3.0-removals-00270
@@ -1147,11 +1147,19 @@
     ClassLoader classLoader = Launcher.createClassLoader(archivesIterator);
     ```
 
+
+    **On Spring Boot 3.2 and later:** the default loader was rewritten and lives in
+    `org.springframework.boot.loader.launch.*` with a different API, so the replacement above
+    only applies while you stay on the 3.0–3.1 classic loader. When migrating to Spring Boot
+    3.2+, rework custom launchers against `org.springframework.boot.loader.launch.*`, or keep
+    the classic loader by depending on `org.springframework.boot:spring-boot-loader-classic`
+    and setting the `loaderImplementation` to `CLASSIC` (the classic loader is removed in
+    Spring Boot 4).
   links:
     - title: 'Spring Boot 3.0 migration guide'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#review-dependencies
     - title: 'Launcher API documentation'
-      url: https://docs.spring.io/spring-boot/docs/3.0.0-M4/api/org/springframework/boot/loader/Launcher.html
+      url: https://docs.spring.io/spring-boot/3.5/api/java/org/springframework/boot/loader/launch/Launcher.html
 
 # protected method calls don't work
 - ruleID: spring-boot-2.x-to-3.0-removals-00320
@@ -1218,6 +1226,14 @@
     }
     ```
 
+
+    **On Spring Boot 3.2 and later:** the default loader was rewritten and lives in
+    `org.springframework.boot.loader.launch.*` with a different API, so the replacement above
+    only applies while you stay on the 3.0–3.1 classic loader. When migrating to Spring Boot
+    3.2+, rework custom launchers against `org.springframework.boot.loader.launch.*`, or keep
+    the classic loader by depending on `org.springframework.boot:spring-boot-loader-classic`
+    and setting the `loaderImplementation` to `CLASSIC` (the classic loader is removed in
+    Spring Boot 4).
   links:
     - title: 'Spring Boot 3.0 migration guide'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#review-dependencies
@@ -1269,11 +1285,19 @@
     Update your code to replace calls to `getClassPathArchives()` with `getClassPathArchivesIterator()`
     and adjust the logic accordingly to work with the iterator.
 
+
+    **On Spring Boot 3.2 and later:** the default loader was rewritten and lives in
+    `org.springframework.boot.loader.launch.*` with a different API, so the replacement above
+    only applies while you stay on the 3.0–3.1 classic loader. When migrating to Spring Boot
+    3.2+, rework custom launchers against `org.springframework.boot.loader.launch.*`, or keep
+    the classic loader by depending on `org.springframework.boot:spring-boot-loader-classic`
+    and setting the `loaderImplementation` to `CLASSIC` (the classic loader is removed in
+    Spring Boot 4).
   links:
     - title: 'Spring Boot 3.0 migration guide'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#review-dependencies
     - title: 'Launcher API documentation'
-      url: https://docs.spring.io/spring-boot/docs/3.0.0-M4/api/org/springframework/boot/loader/Launcher.html
+      url: https://docs.spring.io/spring-boot/3.5/api/java/org/springframework/boot/loader/launch/Launcher.html
 
 
 - ruleID: spring-boot-2.x-to-3.0-removals-00360
@@ -1521,6 +1545,14 @@
     - Update your method calls from `getNestedArchives(Archive.EntryFilter)` to `getNestedArchives(EntryFilter, EntryFilter)`.
     - You need to provide two `EntryFilter` instances, which can be the same or different, depending on your desired filtering criteria.
 
+
+    **On Spring Boot 3.2 and later:** the default loader was rewritten and lives in
+    `org.springframework.boot.loader.launch.*` with a different API, so the replacement above
+    only applies while you stay on the 3.0–3.1 classic loader. When migrating to Spring Boot
+    3.2+, rework custom launchers against `org.springframework.boot.loader.launch.*`, or keep
+    the classic loader by depending on `org.springframework.boot:spring-boot-loader-classic`
+    and setting the `loaderImplementation` to `CLASSIC` (the classic loader is removed in
+    Spring Boot 4).
   links:
     - title: 'Spring Boot 3.0 migration guide'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#review-dependencies
@@ -2059,6 +2091,14 @@
 
     Be sure to thoroughly test your application after making these changes to ensure that JAR file access is functioning as expected.
 
+
+    **On Spring Boot 3.2 and later:** the default loader was rewritten and lives in
+    `org.springframework.boot.loader.launch.*` with a different API, so the replacement above
+    only applies while you stay on the 3.0–3.1 classic loader. When migrating to Spring Boot
+    3.2+, rework custom launchers against `org.springframework.boot.loader.launch.*`, or keep
+    the classic loader by depending on `org.springframework.boot:spring-boot-loader-classic`
+    and setting the `loaderImplementation` to `CLASSIC` (the classic loader is removed in
+    Spring Boot 4).
   links:
     - title: 'Spring Boot 3.0 migration guide'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#review-dependencies
@@ -2100,6 +2140,14 @@
     Update your code to replace usages of `Archive.iterator()` with the appropriate usage of `JarFile`
     and revise your logic accordingly to accommodate the new approach.
 
+
+    **On Spring Boot 3.2 and later:** the default loader was rewritten and lives in
+    `org.springframework.boot.loader.launch.*` with a different API, so the replacement above
+    only applies while you stay on the 3.0–3.1 classic loader. When migrating to Spring Boot
+    3.2+, rework custom launchers against `org.springframework.boot.loader.launch.*`, or keep
+    the classic loader by depending on `org.springframework.boot:spring-boot-loader-classic`
+    and setting the `loaderImplementation` to `CLASSIC` (the classic loader is removed in
+    Spring Boot 4).
   links:
     - title: 'Spring Boot 3.0 migration guide'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#review-dependencies
@@ -2130,11 +2178,19 @@
     Review your code for instances where `iterator()` was used and refactor it accordingly to ensure
     your application's functionality remains intact.
 
+
+    **On Spring Boot 3.2 and later:** the default loader was rewritten and lives in
+    `org.springframework.boot.loader.launch.*` with a different API, so the replacement above
+    only applies while you stay on the 3.0–3.1 classic loader. When migrating to Spring Boot
+    3.2+, rework custom launchers against `org.springframework.boot.loader.launch.*`, or keep
+    the classic loader by depending on `org.springframework.boot:spring-boot-loader-classic`
+    and setting the `loaderImplementation` to `CLASSIC` (the classic loader is removed in
+    Spring Boot 4).
   links:
     - title: 'Spring Boot 3.0 migration guide'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#review-dependencies
     - title: 'ExplodedArchive API documentation'
-      url: https://docs.spring.io/spring-boot/docs/3.0.0-M4/api/org/springframework/boot/loader/archive/ExplodedArchive.html
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.2-Release-Notes#nested-jar-support
 
 
 - ruleID: spring-boot-2.x-to-3.0-removals-00680
@@ -3123,6 +3179,14 @@
     You may need to adjust your code to utilize `JarFile` accordingly, considering how you were using `spliterator()`.
     Refer to the appropriate Java documentation to help with the transition.
 
+
+    **On Spring Boot 3.2 and later:** the default loader was rewritten and lives in
+    `org.springframework.boot.loader.launch.*` with a different API, so the replacement above
+    only applies while you stay on the 3.0–3.1 classic loader. When migrating to Spring Boot
+    3.2+, rework custom launchers against `org.springframework.boot.loader.launch.*`, or keep
+    the classic loader by depending on `org.springframework.boot:spring-boot-loader-classic`
+    and setting the `loaderImplementation` to `CLASSIC` (the classic loader is removed in
+    Spring Boot 4).
   links:
     - title: 'Spring Boot 3.0 migration guide'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#review-dependencies
