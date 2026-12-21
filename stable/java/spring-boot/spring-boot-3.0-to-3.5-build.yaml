@@ -1,0 +1,341 @@
+- ruleID: spring-boot-3.0-to-3.5-build-00010
+  category: mandatory
+  effort: 3
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    builtin.filecontent:
+      pattern: org\.springframework\.boot\.loader\.(JarLauncher|WarLauncher|PropertiesLauncher)
+      filePattern: ".*"
+  description: Loader class names have moved to org.springframework.boot.loader.launch (Spring Boot 3.2)
+  message: |-
+    Spring Boot 3.2 rewrote the code that supports the nested "uber jar" loading. The launcher
+    classes were renamed: the previous URL format and launcher APIs no longer exist in the
+    default loader.
+
+    **Before (Spring Boot 3.0 / 3.1):**
+    ```
+    org.springframework.boot.loader.JarLauncher
+    org.springframework.boot.loader.PropertiesLauncher
+    org.springframework.boot.loader.WarLauncher
+    ```
+
+    **After (Spring Boot 3.2+):**
+    ```
+    org.springframework.boot.loader.launch.JarLauncher
+    org.springframework.boot.loader.launch.PropertiesLauncher
+    org.springframework.boot.loader.launch.WarLauncher
+    ```
+
+    Update any script, Dockerfile `java -cp`/`-Dloader` invocation, manifest `Main-Class`, or
+    build configuration that refers to a launcher class by its fully qualified name. If you
+    cannot migrate yet, you can keep the classic loader by depending on
+    `org.springframework.boot:spring-boot-loader-classic` and setting the `loaderImplementation`
+    to `CLASSIC` (the classic loader is removed in Spring Boot 4).
+  links:
+    - title: 'Spring Boot 3.2 Release Notes - Nested Jar Support'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.2-Release-Notes#nested-jar-support
+
+- ruleID: spring-boot-3.0-to-3.5-build-00020
+  category: mandatory
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    builtin.xml:
+      filepaths:
+      - pom.xml
+      namespaces:
+        m: http://maven.apache.org/POM/4.0.0
+      xpath: /m:project/m:parent[m:groupId='org.springframework.boot' and m:artifactId='spring-boot-starter-parent' and starts-with(m:version,'3.0')]
+        or /m:project/m:parent[m:groupId='org.springframework.boot' and m:artifactId='spring-boot-starter-parent' and starts-with(m:version,'3.1')]
+        or /m:project/m:parent[m:groupId='org.springframework.boot' and m:artifactId='spring-boot-starter-parent' and starts-with(m:version,'3.2')]
+        or /m:project/m:parent[m:groupId='org.springframework.boot' and m:artifactId='spring-boot-starter-parent' and starts-with(m:version,'3.3')]
+        or /m:project/m:parent[m:groupId='org.springframework.boot' and m:artifactId='spring-boot-starter-parent' and starts-with(m:version,'3.4')]
+  description: Spring Boot parent must be upgraded to 3.5.x
+  message: |-
+    Your project uses a Spring Boot 3.0–3.4 parent. To target Spring Boot 3.5, update your
+    parent version to the latest 3.5.x release.
+
+    **Maven:**
+    ```xml
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.5.16</version>
+        <relativePath/>
+    </parent>
+    ```
+
+    **Gradle:**
+    ```groovy
+    plugins {
+        id 'org.springframework.boot' version '3.5.16'
+        id 'io.spring.dependency-management' version '1.1.7'
+    }
+    ```
+    The latest 3.5.x patch can be found in the Maven Central link below.
+  links:
+    - title: 'Spring Boot 3.5 Release Notes'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.5-Release-Notes
+    - title: 'spring-boot-starter-parent on Maven Central'
+      url: https://repo1.maven.org/maven2/org/springframework/boot/spring-boot-starter-parent/
+
+- ruleID: spring-boot-3.0-to-3.5-build-00030
+  category: mandatory
+  effort: 3
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    builtin.xml:
+      filepaths:
+      - pom.xml
+      namespaces:
+        m: http://maven.apache.org/POM/4.0.0
+      xpath: /m:project/m:parent[m:groupId='org.springframework.boot' and m:artifactId='spring-boot-parent']
+  description: spring-boot-parent is no longer published (Spring Boot 3.5)
+  message: |-
+    The `spring-boot-parent` module is no longer published as of Spring Boot 3.5. It provided
+    dependency management for internal dependencies used, for example, in Spring Boot's own
+    tests.
+
+    **Before:**
+    ```xml
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-parent</artifactId>
+        <version>3.4.5</version>
+    </parent>
+    ```
+
+    **After:** replace it with dependency management of your own that meets your application's
+    needs, for example the `spring-boot-dependencies` BOM:
+    ```xml
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>3.5.16</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+    ```
+  links:
+    - title: 'Spring Boot 3.5 Release Notes - spring-boot-parent'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.5-Release-Notes#spring-boot-parent
+
+- ruleID: spring-boot-3.0-to-3.5-build-00040
+  category: mandatory
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    builtin.xml:
+      filepaths:
+      - pom.xml
+      namespaces:
+        m: http://maven.apache.org/POM/4.0.0
+      xpath: /m:project/m:properties/m:git-commit-id-plugin.version
+  description: git-commit-id-plugin.version property renamed (Spring Boot 3.1)
+  message: |-
+    The property used to override the version of `io.github.git-commit-id:git-commit-id-maven-plugin`
+    was updated in Spring Boot 3.1 to align with the plugin's artifact name.
+
+    **Before:**
+    ```xml
+    <properties>
+        <git-commit-id-plugin.version>4.9.9</git-commit-id-plugin.version>
+    </properties>
+    ```
+
+    **After:**
+    ```xml
+    <properties>
+        <git-commit-id-maven-plugin.version>9.0.0</git-commit-id-maven-plugin.version>
+    </properties>
+    ```
+  links:
+    - title: 'Spring Boot 3.1 Release Notes - Git Commit ID Maven Plugin Version Property'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.1-Release-Notes#git-commit-id-maven-plugin-version-property
+
+- ruleID: spring-boot-3.0-to-3.5-build-00050
+  category: mandatory
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    builtin.xml:
+      filepaths:
+      - pom.xml
+      namespaces:
+        m: http://maven.apache.org/POM/4.0.0
+      xpath: /m:project/m:properties/m:jakarta-servlet.version
+  description: Servlet API version override no longer needed with Jetty 12 (Spring Boot 3.2)
+  message: |-
+    Spring Boot 3.2 supports Jetty 12, which supports the Servlet 6.0 API like Tomcat and
+    Undertow. Previously, running Jetty on Spring Boot 3.0/3.1 required downgrading the Servlet
+    API to 5.0 with the `jakarta-servlet.version` property (or `jakarta_servlet_version` on
+    Gradle). That workaround is no longer necessary.
+
+    Remove the property override when upgrading:
+    ```xml
+    <!-- remove -->
+    <properties>
+        <jakarta-servlet.version>5.0.0</jakarta-servlet.version>
+    </properties>
+    ```
+    Also remove any explicit `jakarta.servlet:jakarta.servlet-api` dependency that pinned 5.0.
+  links:
+    - title: 'Spring Boot 3.2 Release Notes - Jetty 12'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.2-Release-Notes#jetty-12
+
+- ruleID: spring-boot-3.0-to-3.5-build-00060
+  category: mandatory
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    builtin.filecontent:
+      pattern: jarmode=layertools
+      filePattern: ".*"
+  description: '-Djarmode=layertools replaced by -Djarmode=tools (Spring Boot 3.3)'
+  message: |-
+    The `-Djarmode=layertools` mode was deprecated in Spring Boot 3.3 in favor of the new
+    `tools` jarmode.
+
+    **Before:**
+    ```
+    java -Djarmode=layertools -jar app.jar extract
+    java -Djarmode=layertools -jar app.jar list
+    ```
+
+    **After:**
+    ```
+    java -Djarmode=tools -jar app.jar extract --layers
+    java -Djarmode=tools -jar app.jar list-layers
+    ```
+
+    Related build configuration was renamed as well:
+    - Maven: `<layers><enabled>...</enabled></layers>` → `<includeTools>...</includeTools>` on the
+      `spring-boot-maven-plugin`
+    - Gradle: `layers.includeLayerTools` → `includeTools` on the `bootJar`/`bootWar` task
+  links:
+    - title: 'Spring Boot 3.3 Release Notes - Deprecations'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.3-Release-Notes#deprecations-in-spring-boot-330
+
+- ruleID: spring-boot-3.0-to-3.5-build-00070
+  category: optional
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    builtin.xml:
+      filepaths:
+      - pom.xml
+      namespaces:
+        m: http://maven.apache.org/POM/4.0.0
+      xpath: /m:project/m:properties/m:maven.compiler.source
+  description: Use maven.compiler.release instead of source/target (Spring Boot 3.1)
+  message: |-
+    The `spring-boot-starter-parent` now uses `maven.compiler.release` to configure the Java
+    version instead of `maven.compiler.source` and `maven.compiler.target`; the `source` and
+    `target` properties were removed in Spring Boot 3.1.
+
+    **Before:**
+    ```xml
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+    </properties>
+    ```
+
+    **After:**
+    ```xml
+    <properties>
+        <maven.compiler.release>17</maven.compiler.release>
+    </properties>
+    ```
+  links:
+    - title: 'Spring Boot 3.1 Release Notes - Switch to maven.compiler.release'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.1-Release-Notes#switch-to-mavencompilerrelease
+
+- ruleID: spring-boot-3.0-to-3.5-build-00080
+  category: potential
+  effort: 3
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    and:
+    - builtin.xml:
+        filepaths:
+        - pom.xml
+        namespaces:
+          m: http://maven.apache.org/POM/4.0.0
+        xpath: /m:project/m:dependencies/m:dependency[m:groupId='org.springframework.boot']
+        as: boot-dep
+    - builtin.xml:
+        filepaths:
+        - pom.xml
+        namespaces:
+          m: http://maven.apache.org/POM/4.0.0
+        xpath: /m:project/parent[m:groupId='org.springframework.boot' and m:artifactId='spring-boot-starter-parent']
+        not: true
+    - builtin.xml:
+        filepaths:
+        - pom.xml
+        namespaces:
+          m: http://maven.apache.org/POM/4.0.0
+        xpath: /m:project/m:build/m:plugins/m:plugin[m:artifactId='maven-compiler-plugin']//m:parameters[text()='true']
+        not: true
+    from: boot-dep
+  description: Compile with -parameters when not using the Spring Boot parent (Spring Boot 3.2)
+  message: |-
+    The version of Spring Framework used by Spring Boot 3.2 no longer attempts to deduce
+    parameter names by parsing bytecode (the `LocalVariableTableParameterNameDiscoverer` was
+    removed). If your build does not compile with the `-parameters` javac option, dependency
+    injection and `@ConfigurationProperties` binding by parameter name can fail at runtime.
+
+    The `spring-boot-starter-parent` enables `-parameters` automatically. When you do not use
+    the starter parent, configure it yourself:
+
+    **Maven:**
+    ```xml
+    <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <configuration>
+            <parameters>true</parameters>
+        </configuration>
+    </plugin>
+    ```
+
+    **Gradle:**
+    ```groovy
+    tasks.withType(JavaCompile).configureEach {
+        options.compilerArgs.add('-parameters')
+    }
+    ```
+  links:
+    - title: 'Spring Boot 3.2 Release Notes - Parameter Name Discovery'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.2-Release-Notes#parameter-name-discovery
+    - title: 'Spring Framework 6.1 Release Notes - Parameter Name Retention'
+      url: https://github.com/spring-projects/spring-framework/wiki/Spring-Framework-6.1-Release-Notes#parameter-name-retention

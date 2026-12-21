@@ -129,7 +129,9 @@
         pattern: "build.gradle"
   description: Consider using the Spring Boot Properties Migrator
   message: |
-    Spring Boot 3.0 has renamed or removed many configuration properties. To help identify
+    The Spring Boot 3.x line has renamed or removed many configuration properties, continuing
+    through 3.5. The migrator built from the same version you are migrating to (3.5.x) reports
+    every rename and removal that applies to your application at startup. To help identify
     properties that need to be updated, add the `spring-boot-properties-migrator` module
     to your project temporarily.
 
@@ -216,10 +218,11 @@
     - java.referenced:
         pattern: javax.servlet*
         location: IMPORT
-  description: Jakarta EE 9+ is required for Spring Boot 3.0
+  description: Jakarta EE 10 baseline is required for the Spring Boot 3.x line
   message: |
-    Spring Boot 3.0 requires Jakarta EE 9 or later. All `javax.*` namespace dependencies
-    must be migrated to `jakarta.*`.
+    The Spring Boot 3.x line requires Jakarta EE 9 or later (Spring Boot 3.5 builds on a
+    Jakarta EE 10 baseline: Servlet 6.0, JPA 3.1, Bean Validation 3.0). All `javax.*` namespace
+    dependencies must be migrated to `jakarta.*`.
 
     **Key Changes:**
     - `javax.servlet` → `jakarta.servlet`

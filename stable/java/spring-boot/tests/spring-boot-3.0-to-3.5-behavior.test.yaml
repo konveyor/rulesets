@@ -1,0 +1,28 @@
+rulesPath: ../spring-boot-3.0-to-3.5-behavior.yaml
+providers:
+- name: java
+  dataPath: ./data/upgrade-3.5-behavior
+- name: builtin
+  dataPath: ./data/upgrade-3.5-behavior
+tests:
+- ruleID: spring-boot-3.0-to-3.5-behavior-00010
+  testCases:
+  - name: tc-1
+    analysisParams:
+      mode: source-only
+    hasIncidents:
+      exactly: 1
+- ruleID: spring-boot-3.0-to-3.5-behavior-00020
+  testCases:
+  - name: tc-1
+    analysisParams:
+      mode: source-only
+    hasIncidents:
+      exactly: 2
+- ruleID: spring-boot-3.0-to-3.5-behavior-00030
+  testCases:
+  - name: tc-1
+    analysisParams:
+      mode: source-only
+    hasIncidents:
+      atLeast: 1

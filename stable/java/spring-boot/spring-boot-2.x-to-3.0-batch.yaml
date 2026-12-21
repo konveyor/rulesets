@@ -61,4 +61,4 @@
     - title: 'Spring Boot 3.0 Migration Guide - Spring batch'
       link: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#spring-session-store-type
     - title: "Spring documentation - Spring session"
-      link: https://docs.spring.io/spring-boot/docs/3.0.x/reference/html/web.html#web.spring-session
+      link: https://docs.spring.io/spring-boot/3.5/reference/web/servlet.html#web.spring-session

@@ -1,0 +1,342 @@
+- ruleID: spring-boot-3.0-to-3.5-removals-00010
+  category: mandatory
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    java.referenced:
+      pattern: org.springframework.boot.task.TaskExecutorBuilder
+  description: TaskExecutorBuilder removed in Spring Boot 3.4
+  message: |-
+    `TaskExecutorBuilder` was deprecated in Spring Boot 3.2 and removed in 3.4. Use
+    `ThreadPoolTaskExecutorBuilder` instead.
+
+    ### Before
+    ```java
+    import org.springframework.boot.task.TaskExecutorBuilder;
+
+    @Bean
+    public ThreadPoolTaskExecutor taskExecutor(TaskExecutorBuilder builder) {
+        return builder.build();
+    }
+    ```
+
+    ### After
+    ```java
+    import org.springframework.boot.task.ThreadPoolTaskExecutorBuilder;
+
+    @Bean
+    public ThreadPoolTaskExecutor taskExecutor(ThreadPoolTaskExecutorBuilder builder) {
+        return builder.build();
+    }
+    ```
+  links:
+    - title: 'Spring Boot 3.2 Release Notes - Deprecations'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.2-Release-Notes#deprecations-in-spring-boot-320
+
+- ruleID: spring-boot-3.0-to-3.5-removals-00020
+  category: mandatory
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    java.referenced:
+      pattern: org.springframework.boot.task.TaskSchedulerBuilder
+  description: TaskSchedulerBuilder removed in Spring Boot 3.4
+  message: |-
+    `TaskSchedulerBuilder` was deprecated in Spring Boot 3.2 and removed in 3.4. Use
+    `ThreadPoolTaskSchedulerBuilder` instead.
+
+    ### Before
+    ```java
+    import org.springframework.boot.task.TaskSchedulerBuilder;
+
+    @Bean
+    public ThreadPoolTaskScheduler taskScheduler(TaskSchedulerBuilder builder) {
+        return builder.build();
+    }
+    ```
+
+    ### After
+    ```java
+    import org.springframework.boot.task.ThreadPoolTaskSchedulerBuilder;
+
+    @Bean
+    public ThreadPoolTaskScheduler taskScheduler(ThreadPoolTaskSchedulerBuilder builder) {
+        return builder.build();
+    }
+    ```
+  links:
+    - title: 'Spring Boot 3.2 Release Notes - Deprecations'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.2-Release-Notes#deprecations-in-spring-boot-320
+
+- ruleID: spring-boot-3.0-to-3.5-removals-00030
+  category: mandatory
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    java.referenced:
+      pattern: org.springframework.boot.task.TaskExecutorCustomizer
+  description: TaskExecutorCustomizer removed in Spring Boot 3.4
+  message: |-
+    `TaskExecutorCustomizer` was deprecated in Spring Boot 3.2 and removed in 3.4. Use
+    `ThreadPoolTaskExecutorCustomizer` instead.
+
+    ### Before
+    ```java
+    import org.springframework.boot.task.TaskExecutorCustomizer;
+
+    @Bean
+    public TaskExecutorCustomizer customizer() {
+        return executor -> executor.setCorePoolSize(4);
+    }
+    ```
+
+    ### After
+    ```java
+    import org.springframework.boot.task.ThreadPoolTaskExecutorCustomizer;
+
+    @Bean
+    public ThreadPoolTaskExecutorCustomizer customizer() {
+        return executor -> executor.setCorePoolSize(4);
+    }
+    ```
+  links:
+    - title: 'Spring Boot 3.2 Release Notes - Deprecations'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.2-Release-Notes#deprecations-in-spring-boot-320
+
+- ruleID: spring-boot-3.0-to-3.5-removals-00040
+  category: mandatory
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    java.referenced:
+      pattern: org.springframework.boot.task.TaskSchedulerCustomizer
+  description: TaskSchedulerCustomizer removed in Spring Boot 3.4
+  message: |-
+    `TaskSchedulerCustomizer` was deprecated in Spring Boot 3.2 and removed in 3.4. Use
+    `ThreadPoolTaskSchedulerCustomizer` instead.
+  links:
+    - title: 'Spring Boot 3.2 Release Notes - Deprecations'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.2-Release-Notes#deprecations-in-spring-boot-320
+
+- ruleID: spring-boot-3.0-to-3.5-removals-00050
+  category: mandatory
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    java.referenced:
+      pattern: org.springframework.boot.autoconfigure.transaction.PlatformTransactionManagerCustomizer
+  description: PlatformTransactionManagerCustomizer removed in Spring Boot 3.4
+  message: |-
+    `PlatformTransactionManagerCustomizer` was deprecated in Spring Boot 3.2 in favor of
+    `TransactionManagerCustomizer` and removed in 3.4.
+
+    ### Before
+    ```java
+    import org.springframework.boot.autoconfigure.transaction.PlatformTransactionManagerCustomizer;
+
+    @Bean
+    public PlatformTransactionManagerCustomizer customizer() {
+        return transactionManager -> {
+            // customize
+        };
+    }
+    ```
+
+    ### After
+    ```java
+    import org.springframework.boot.autoconfigure.transaction.TransactionManagerCustomizer;
+
+    @Bean
+    public TransactionManagerCustomizer customizer() {
+        return transactionManager -> {
+            // customize
+        };
+    }
+    ```
+
+    `TransactionManagerCustomizers#of(...)` replaces the deprecated collection-based constructor.
+  links:
+    - title: 'Spring Boot 3.2 Release Notes - Deprecations'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.2-Release-Notes#deprecations-in-spring-boot-320
+
+- ruleID: spring-boot-3.0-to-3.5-removals-00060
+  category: mandatory
+  effort: 3
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    java.referenced:
+      pattern: org.springframework.boot.web.server.SslStoreProvider
+  description: SslStoreProvider removed in Spring Boot 3.3
+  message: |-
+    `org.springframework.boot.web.server.SslStoreProvider` was deprecated in Spring Boot 3.1 in
+    favor of SSL bundles and removed in 3.3. Configure SSL through `spring.ssl.bundle.*`
+    properties instead of providing an `SslStoreProvider` bean.
+
+    ### Before
+    ```java
+    @Bean
+    public SslStoreProvider sslStoreProvider() {
+        return new SslStoreProvider() {
+            @Override
+            public KeyStore getKeyStore() { /* ... */ return null; }
+            @Override
+            public KeyStore getTrustStore() { /* ... */ return null; }
+        };
+    }
+    ```
+
+    ### After
+    ```properties
+    spring.ssl.bundle.pem.mybundle.keystore.location=classpath:keystore.p12
+    spring.ssl.bundle.pem.mybundle.keystore.password=secret
+    spring.ssl.bundle.pem.mybundle.truststore.location=classpath:truststore.p12
+    ```
+    ```java
+    // inject the bundle where needed
+    // webServerSslBundles -> SslBundles.getBundle("mybundle")
+    ```
+  links:
+    - title: 'Spring Boot 3.1 Release Notes - Deprecations'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.1-Release-Notes#deprecations-in-spring-boot-310
+    - title: 'Spring Boot SSL bundles reference'
+      url: https://docs.spring.io/spring-boot/3.5/reference/features/ssl.html
+
+- ruleID: spring-boot-3.0-to-3.5-removals-00070
+  category: mandatory
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    java.referenced:
+      pattern: org.springframework.boot.autoconfigure.mongo.MongoPropertiesClientSettingsBuilderCustomizer
+  description: MongoPropertiesClientSettingsBuilderCustomizer removed in Spring Boot 3.3
+  message: |-
+    `MongoPropertiesClientSettingsBuilderCustomizer` was deprecated in Spring Boot 3.1 in favor
+    of `StandardMongoClientSettingsBuilderCustomizer` and removed in 3.3. Implement
+    `StandardMongoClientSettingsBuilderCustomizer` instead.
+  links:
+    - title: 'Spring Boot 3.1 Release Notes - Deprecations'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.1-Release-Notes#deprecations-in-spring-boot-310
+
+- ruleID: spring-boot-3.0-to-3.5-removals-00080
+  category: mandatory
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    java.referenced:
+      pattern: org.springframework.boot.autoconfigure.security.oauth2.client.OAuth2ClientPropertiesRegistrationAdapter
+  description: OAuth2ClientPropertiesRegistrationAdapter removed in Spring Boot 3.3
+  message: |-
+    `org.springframework.boot.autoconfigure.security.oauth2.client.OAuth2ClientPropertiesRegistrationAdapter`
+    was deprecated in Spring Boot 3.1 in favor of
+    `org.springframework.boot.autoconfigure.security.oauth2.client.OAuth2ClientPropertiesMapper`
+    and removed in 3.3. Use `OAuth2ClientPropertiesMapper` instead.
+  links:
+    - title: 'Spring Boot 3.1 Release Notes - Deprecations'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.1-Release-Notes#deprecations-in-spring-boot-310
+
+- ruleID: spring-boot-3.0-to-3.5-removals-00090
+  category: mandatory
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    or:
+    - java.referenced:
+        pattern: org.springframework.boot.actuate.autoconfigure.tracing.zipkin.ZipkinRestTemplateBuilderCustomizer
+    - java.referenced:
+        pattern: org.springframework.boot.actuate.autoconfigure.tracing.zipkin.ZipkinWebClientBuilderCustomizer
+  description: Zipkin RestTemplate/WebClient customizers removed in Spring Boot 3.5
+  message: |-
+    `ZipkinRestTemplateBuilderCustomizer` and `ZipkinWebClientBuilderCustomizer` were deprecated
+    in Spring Boot 3.3 in favor of `ZipkinHttpClientBuilderCustomizer` and removed in 3.5. Use
+    `ZipkinHttpClientBuilderCustomizer` instead.
+  links:
+    - title: 'Spring Boot 3.3 Release Notes - Deprecations'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.3-Release-Notes#deprecations-in-spring-boot-330
+
+- ruleID: spring-boot-3.0-to-3.5-removals-00100
+  category: mandatory
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    or:
+    - java.referenced:
+        pattern: org.springframework.boot.context.config.DelegatingApplicationContextInitializer
+    - java.referenced:
+        pattern: org.springframework.boot.context.config.DelegatingApplicationListener
+  description: DelegatingApplicationContextInitializer/Listener removed in Spring Boot 3.5
+  message: |-
+    `DelegatingApplicationContextInitializer` and `DelegatingApplicationListener` (property-based
+    registration via `context.initializer.classes` / `context.listener.classes`) were deprecated
+    in Spring Boot 3.2 and removed in 3.5.
+
+    Register each `ApplicationContextInitializer` / `ApplicationListener` delegate
+    programmatically, or via `META-INF/spring.factories`, instead of through the environment
+    properties.
+  links:
+    - title: 'Spring Boot 3.2 Release Notes - Deprecations'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.2-Release-Notes#deprecations-in-spring-boot-320
+
+- ruleID: spring-boot-3.0-to-3.5-removals-00110
+  category: mandatory
+  effort: 3
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    java.referenced:
+      pattern: org.springframework.core.LocalVariableTableParameterNameDiscoverer
+  description: LocalVariableTableParameterNameDiscoverer removed (Spring Framework 6.1)
+  message: |-
+    The version of Spring Framework used by Spring Boot 3.2 (Spring Framework 6.1) removed
+    `LocalVariableTableParameterNameDiscoverer`: parameter names are no longer deduced by
+    parsing bytecode. Use `StandardReflectionParameterNameDiscoverer` together with the
+    `-parameters` javac flag.
+
+    ### Before
+    ```java
+    ParameterNameDiscoverer discoverer = new LocalVariableTableParameterNameDiscoverer();
+    ```
+
+    ### After
+    ```java
+    ParameterNameDiscoverer discoverer = new StandardReflectionParameterNameDiscoverer();
+    ```
+    Ensure your build compiles with `-parameters` (the `spring-boot-starter-parent` enables it
+    automatically). Dependency injection or property binding by parameter name fails at runtime
+    otherwise.
+  links:
+    - title: 'Spring Boot 3.2 Release Notes - Parameter Name Discovery'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.2-Release-Notes#parameter-name-discovery
+    - title: 'Spring Framework 6.1 Release Notes - Parameter Name Retention'
+      url: https://github.com/spring-projects/spring-framework/wiki/Spring-Framework-6.1-Release-Notes#parameter-name-retention

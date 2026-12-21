@@ -2,14 +2,17 @@
   category: mandatory
   effort: 5
   labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
     - konveyor.io/source=spring5
     - konveyor.io/target=spring6+
   when:
     java.dependency:
       name: org.springframework.cloud.spring-cloud-bus
-      upperbound: 3.99.999
-  description: Spring Boot 3.0 must use at least spring-cloud-bus 4.0.x
-  message: "In order to use spring-cloud-bus along with Spring Boot 3, spring-cloud-bus must be upgraded at least to version 4.0.x"
+      upperbound: 4.2.999
+  description: Spring Boot 3.5 requires spring-cloud-bus 4.3.x (Spring Cloud 2025.0)
+  message: "In order to use spring-cloud-bus along with Spring Boot 3.5, spring-cloud-bus must be upgraded at least to version 4.3.x (Spring Cloud 2025.0.x, built on Spring Boot 3.5)"
   links:
     - title: 'Spring Boot 3.0 migration guide'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#review-dependencies
@@ -20,15 +23,18 @@
   category: mandatory
   effort: 5
   labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
     - konveyor.io/source=spring5
     - konveyor.io/target=spring6+
   when:
     java.dependency:
       nameregex: org.springframework.cloud.spring-cloud-circuitbreaker*
-      upperbound: 2.99.999
-  description: Spring Boot 3.0 must use at least spring-cloud-circuitbreaker 3.0.x
+      upperbound: 3.2.999
+  description: Spring Boot 3.5 requires spring-cloud-circuitbreaker 3.3.x (Spring Cloud 2025.0)
   message: |
-    In order to use spring-cloud-circuitbreaker along with Spring Boot 3, spring-cloud-circuitbreaker must be upgraded at least to version 3.0.x
+    In order to use spring-cloud-circuitbreaker along with Spring Boot 3.5, spring-cloud-circuitbreaker must be upgraded at least to version 3.3.x (Spring Cloud 2025.0.x, built on Spring Boot 3.5)
   links:
     - title: 'Spring Boot 3.0 migration guide'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#review-dependencies
@@ -39,15 +45,18 @@
   category: mandatory
   effort: 5
   labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
     - konveyor.io/source=spring5
     - konveyor.io/target=spring6+
   when:
     java.dependency:
       nameregex: org.springframework.cloud.spring-cloud-commons
-      upperbound: 3.99.999
-  description: Spring Boot 3.0 must use at least spring-cloud-commons 4.0.x
+      upperbound: 4.2.999
+  description: Spring Boot 3.5 requires spring-cloud-commons 4.3.x (Spring Cloud 2025.0)
   message: |
-    In order to use spring-cloud-commons along with Spring Boot 3, spring-cloud-commons must be upgraded at least to version 4.0.x
+    In order to use spring-cloud-commons along with Spring Boot 3.5, spring-cloud-commons must be upgraded at least to version 4.3.x (Spring Cloud 2025.0.x, built on Spring Boot 3.5)
   links:
     - title: 'Spring Boot 3.0 migration guide'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#review-dependencies
@@ -58,15 +67,18 @@
   category: mandatory
   effort: 5
   labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
     - konveyor.io/source=spring5
     - konveyor.io/target=spring6+
   when:
     java.dependency:
       nameregex: org.springframework.cloud.spring-cloud-config*
-      upperbound: 4.0.9999
-  description: Spring Boot 3.0 must use at least spring-cloud-config 4.1.x
+      upperbound: 4.2.999
+  description: Spring Boot 3.5 requires spring-cloud-config 4.3.x (Spring Cloud 2025.0)
   message: |
-    In order to use spring-cloud-config along with Spring Boot 3, spring-cloud-config must be upgraded at least to version 4.1.x
+    In order to use spring-cloud-config along with Spring Boot 3.5, spring-cloud-config must be upgraded at least to version 4.3.x (Spring Cloud 2025.0.x, built on Spring Boot 3.5)
   links:
     - title: 'Spring Boot 3.0 migration guide'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#review-dependencies
@@ -77,15 +89,18 @@
   category: mandatory
   effort: 5
   labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
     - konveyor.io/source=spring5
     - konveyor.io/target=spring6+
   when:
     java.dependency:
       nameregex: org.springframework.cloud.spring-cloud-consul*
-      upperbound: 3.99.999
-  description: Spring Boot 3.0 must use at least spring-cloud-consul 4.0.x
+      upperbound: 4.2.999
+  description: Spring Boot 3.5 requires spring-cloud-consul 4.3.x (Spring Cloud 2025.0)
   message: |
-    In order to use spring-cloud-consul along with Spring Boot 3, spring-cloud-consul must be upgraded at least to version 4.0.x
+    In order to use spring-cloud-consul along with Spring Boot 3.5, spring-cloud-consul must be upgraded at least to version 4.3.x (Spring Cloud 2025.0.x, built on Spring Boot 3.5)
   links:
     - title: 'Spring Boot 3.0 migration guide'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#review-dependencies
@@ -96,15 +111,18 @@
   category: mandatory
   effort: 5
   labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
     - konveyor.io/source=spring5
     - konveyor.io/target=spring6+
   when:
     java.dependency:
       nameregex: org.springframework.cloud.spring-cloud-contract
-      upperbound: 3.99.999
-  description: Spring Boot 3.0 must use at least spring-cloud-contract 4.0.x
+      upperbound: 4.2.999
+  description: Spring Boot 3.5 requires spring-cloud-contract 4.3.x (Spring Cloud 2025.0)
   message: |
-    In order to use spring-cloud-contract along with Spring Boot 3, spring-cloud-contract must be upgraded at least to version 4.0.x
+    In order to use spring-cloud-contract along with Spring Boot 3.5, spring-cloud-contract must be upgraded at least to version 4.3.x (Spring Cloud 2025.0.x, built on Spring Boot 3.5)
   links:
     - title: 'Spring Boot 3.0 migration guide'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#review-dependencies
@@ -115,15 +133,18 @@
   category: mandatory
   effort: 5
   labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
     - konveyor.io/source=spring5
     - konveyor.io/target=spring6+
   when:
     java.dependency:
       name: org.springframework.cloud.spring-cloud-function-core
-      upperbound: 3.99.999
-  description: Spring Boot 3.0 must use at least spring-cloud-function 4.0.x
+      upperbound: 4.2.999
+  description: Spring Boot 3.5 requires spring-cloud-function 4.3.x (Spring Cloud 2025.0)
   message: |
-    In order to use spring-cloud-function along with Spring Boot 3, spring-cloud-function must be upgraded at least to version 4.0.x
+    In order to use spring-cloud-function along with Spring Boot 3.5, spring-cloud-function must be upgraded at least to version 4.3.x (Spring Cloud 2025.0.x, built on Spring Boot 3.5)
   links:
     - title: 'Spring Boot 3.0 migration guide'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#review-dependencies
@@ -134,15 +155,18 @@
   category: mandatory
   effort: 5
   labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
     - konveyor.io/source=spring5
     - konveyor.io/target=spring6+
   when:
     java.dependency:
       nameregex: org.springframework.cloud.spring-cloud-gateway.*
-      upperbound: 3.99.999
-  description: Spring Boot 3.0 must use at least spring-cloud-gateway 4.0.x
+      upperbound: 4.2.999
+  description: Spring Boot 3.5 requires spring-cloud-gateway 4.3.x (Spring Cloud 2025.0)
   message: |
-    In order to use spring-cloud-gateway along with Spring Boot 3, spring-cloud-gateway must be upgraded at least to version 4.0.x
+    In order to use spring-cloud-gateway along with Spring Boot 3.5, spring-cloud-gateway must be upgraded at least to version 4.3.x (Spring Cloud 2025.0.x, built on Spring Boot 3.5)
   links:
     - title: 'Spring Boot 3.0 migration guide'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#review-dependencies
@@ -153,15 +177,18 @@
   category: mandatory
   effort: 5
   labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
     - konveyor.io/source=spring5
     - konveyor.io/target=spring6+
   when:
     java.dependency:
       nameregex: org.springframework.cloud.spring-cloud-kubernetes
-      upperbound: 2.99.999
-  description: Spring Boot 3.0 must use at least spring-cloud-kubernetes 3.0.x
+      upperbound: 3.2.999
+  description: Spring Boot 3.5 requires spring-cloud-kubernetes 3.3.x (Spring Cloud 2025.0)
   message: |
-    In order to use spring-cloud-kubernetes along with Spring Boot 3, spring-cloud-kubernetes must be upgraded at least to version 3.0.x
+    In order to use spring-cloud-kubernetes along with Spring Boot 3.5, spring-cloud-kubernetes must be upgraded at least to version 3.3.x (Spring Cloud 2025.0.x, built on Spring Boot 3.5)
   links:
     - title: 'Spring Boot 3.0 migration guide'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#review-dependencies
@@ -172,15 +199,18 @@
   category: mandatory
   effort: 5
   labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
     - konveyor.io/source=spring5
     - konveyor.io/target=spring6+
   when:
     java.dependency:
       nameregex: org.springframework.cloud.spring-cloud-netflix.*
-      upperbound: 3.99.999
-  description: Spring Boot 3.0 must use at least spring-cloud-netflix 4.0.x
+      upperbound: 4.2.999
+  description: Spring Boot 3.5 requires spring-cloud-netflix 4.3.x (Spring Cloud 2025.0)
   message: |
-    In order to use spring-cloud-netflix along with Spring Boot 3, spring-cloud-netflix must be upgraded at least to version 4.0.x
+    In order to use spring-cloud-netflix along with Spring Boot 3.5, spring-cloud-netflix must be upgraded at least to version 4.3.x (Spring Cloud 2025.0.x, built on Spring Boot 3.5)
   links:
     - title: 'Spring Boot 3.0 migration guide'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#review-dependencies
@@ -191,15 +221,18 @@
   category: mandatory
   effort: 5
   labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
     - konveyor.io/source=spring5
     - konveyor.io/target=spring6+
   when:
     java.dependency:
       nameregex: org.springframework.cloud.spring-cloud-openfeign
-      upperbound: 3.99.999
-  description: Spring Boot 3.0 must use at least spring-cloud-openfeign 4.0.x
+      upperbound: 4.2.999
+  description: Spring Boot 3.5 requires spring-cloud-openfeign 4.3.x (Spring Cloud 2025.0)
   message: |
-    In order to use spring-cloud-openfeign along with Spring Boot 3, spring-cloud-openfeign must be upgraded at least to version 4.0.x
+    In order to use spring-cloud-openfeign along with Spring Boot 3.5, spring-cloud-openfeign must be upgraded at least to version 4.3.x (Spring Cloud 2025.0.x, built on Spring Boot 3.5)
   links:
     - title: 'Spring Boot 3.0 migration guide'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#review-dependencies
@@ -210,15 +243,18 @@
   category: mandatory
   effort: 5
   labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
     - konveyor.io/source=spring5
     - konveyor.io/target=spring6+
   when:
     java.dependency:
       nameregex: org.springframework.cloud.spring-cloud-stream
-      upperbound: 3.99.999
-  description: Spring Boot 3.0 must use at least spring-cloud-stream 4.0.x
+      upperbound: 4.2.999
+  description: Spring Boot 3.5 requires spring-cloud-stream 4.3.x (Spring Cloud 2025.0)
   message: |
-    In order to use spring-cloud-stream along with Spring Boot 3, spring-cloud-stream must be upgraded at least to version 4.0.x
+    In order to use spring-cloud-stream along with Spring Boot 3.5, spring-cloud-stream must be upgraded at least to version 4.3.x (Spring Cloud 2025.0.x, built on Spring Boot 3.5)
   links:
     - title: 'Spring Boot 3.0 migration guide'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#review-dependencies
@@ -229,15 +265,18 @@
   category: mandatory
   effort: 5
   labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
     - konveyor.io/source=spring5
     - konveyor.io/target=spring6+
   when:
     java.dependency:
       nameregex: org.springframework.cloud.spring-cloud-task
-      upperbound: 2.99.999
-  description: Spring Boot 3.0 must use at least spring-cloud-task 3.0.x
+      upperbound: 3.2.999
+  description: Spring Boot 3.5 requires spring-cloud-task 3.3.x (Spring Cloud 2025.0)
   message: |
-    In order to use spring-cloud-task along with Spring Boot 3, spring-cloud-task must be upgraded at least to version 3.0.x
+    In order to use spring-cloud-task along with Spring Boot 3.5, spring-cloud-task must be upgraded at least to version 3.3.x (Spring Cloud 2025.0.x, built on Spring Boot 3.5)
   links:
     - title: 'Spring Boot 3.0 migration guide'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#review-dependencies
@@ -248,15 +287,18 @@
   category: mandatory
   effort: 5
   labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
     - konveyor.io/source=spring5
     - konveyor.io/target=spring6+
   when:
     java.dependency:
       nameregex: org.springframework.cloud.spring-cloud-vault
-      upperbound: 3.99.999
-  description: Spring Boot 3.0 must use at least spring-cloud-vault 4.0.x
+      upperbound: 4.2.999
+  description: Spring Boot 3.5 requires spring-cloud-vault 4.3.x (Spring Cloud 2025.0)
   message: |
-    In order to use spring-cloud-vault along with Spring Boot 3, spring-cloud-vault must be upgraded at least to version 4.0.x
+    In order to use spring-cloud-vault along with Spring Boot 3.5, spring-cloud-vault must be upgraded at least to version 4.3.x (Spring Cloud 2025.0.x, built on Spring Boot 3.5)
   links:
     - title: 'Spring Boot 3.0 migration guide'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#review-dependencies
@@ -267,15 +309,18 @@
   category: mandatory
   effort: 5
   labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
     - konveyor.io/source=spring5
     - konveyor.io/target=spring6+
   when:
     java.dependency:
       nameregex: org.springframework.cloud.spring-cloud-zookeeper
-      upperbound: 3.99.999
-  description: Spring Boot 3.0 must use at least spring-cloud-zookeeper 4.0.x
+      upperbound: 4.2.999
+  description: Spring Boot 3.5 requires spring-cloud-zookeeper 4.3.x (Spring Cloud 2025.0)
   message: |
-    In order to use spring-cloud-zookeeper along with Spring Boot 3, spring-cloud-zookeeper must be upgraded at least to version 4.0.x
+    In order to use spring-cloud-zookeeper along with Spring Boot 3.5, spring-cloud-zookeeper must be upgraded at least to version 4.3.x (Spring Cloud 2025.0.x, built on Spring Boot 3.5)
   links:
     - title: 'Spring Boot 3.0 migration guide'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#review-dependencies
@@ -286,20 +331,38 @@
   category: mandatory
   effort: 5
   labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
     - konveyor.io/source=spring5
     - konveyor.io/target=spring6+
   when:
     java.dependency:
       name: org.springframework.cloud.spring-cloud-dependencies
-      upperbound: 2021.9999.9999
-  description: Spring Boot 3.0 must use at least Spring Cloud 2022
-  message: |
-    In order to use Spring Cloud along with Spring Boot 3, Spring Cloud must be upgraded at least to version 2022
+      upperbound: 2024.9999.9999
+  description: Spring Boot 3.5 requires Spring Cloud 2025.0.x
+  message: |-
+    In order to use Spring Cloud along with Spring Boot 3.5, Spring Cloud must be upgraded at least to the 2025.0.x release train (Northfields), which is built on Spring Boot 3.5. The 2025.1.x trains target Spring Boot 4.
+
+    **Maven:**
+    ```xml
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-dependencies</artifactId>
+                <version>2025.0.3</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+    ```
   links:
-    - title: 'Spring Boot 3.0 migration guide'
-      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#review-dependencies
-    - title: 'Spring Cloud - Adding Spring Cloud to an existing Spring Cloud application'
+    - title: 'Spring Cloud - Supported versions and releases'
       url: https://spring.io/projects/spring-cloud
+    - title: 'Spring Boot 3.5 Release Notes'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.5-Release-Notes
 
 - ruleID: spring-boot-2.x-to-3.0-dependencies-00020
   category: mandatory
@@ -311,16 +374,16 @@
     java.dependency:
       name: org.springframework.boot.spring-boot-starter-parent
       upperbound: 2.99.99
-  description: Spring Boot parent version must be upgraded to 3.0+
+  description: Spring Boot parent version must be upgraded to 3.5.x
   message: |
-    Your project is using Spring Boot 2.x. To migrate to Spring Boot 3.0, update your parent version.
+    Your project is using Spring Boot 2.x. To migrate to Spring Boot 3.5, update your parent version.
 
     **Maven:**
     ```xml
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.0.0</version>
+        <version>3.5.16</version>
         <relativePath/>
     </parent>
     ```
@@ -328,19 +391,20 @@
     **Gradle:**
     ```groovy
     plugins {
-        id 'org.springframework.boot' version '3.0.0'
-        id 'io.spring.dependency-management' version '1.1.0'
+        id 'org.springframework.boot' version '3.5.16'
+        id 'io.spring.dependency-management' version '1.1.7'
     }
     ```
 
     **Before upgrading, ensure:**
     - Java 17+ is configured
     - All dependencies are Jakarta EE 9+ compatible
-    - Spring Cloud version is 2022.x or later (if used)
+    - Spring Cloud version is 2025.0.x or later (if used)
   links:
     - title: 'Spring Boot 3.0 Migration Guide'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide
-
+    - title: 'Spring Boot 3.5 Release Notes'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.5-Release-Notes
 - ruleID: spring-boot-2.x-to-3.0-dependencies-00021
   category: potential
   effort: 2
@@ -357,18 +421,19 @@
         upperbound: 4.99.99
   description: Hazelcast 3.x support has been removed in Spring Boot 3.0
   message: |
-    Support for Hazelcast 3.x has been removed in Spring Boot 3.0. Spring Boot 3.x dependency
-    management aligns with Hazelcast 5.x; verify the migration guide and your BOM for the
-    required version.
+    Support for Hazelcast 3.x has been removed in Spring Boot 3.0. Spring Boot 3.5 dependency
+    management aligns with Hazelcast 5.x (currently Hazelcast 5.5); verify the migration
+    guide and your BOM for the required version.
 
     **Dependency Update:**
     ```xml
     <dependency>
         <groupId>com.hazelcast</groupId>
         <artifactId>hazelcast</artifactId>
-        <version>5.2.0</version>
     </dependency>
     ```
+    The version is managed by Spring Boot 3.5 (currently 5.5.0) when using the starter parent
+    or the Spring Boot BOM.
 
     **Key Changes:**
     - Configuration API changes

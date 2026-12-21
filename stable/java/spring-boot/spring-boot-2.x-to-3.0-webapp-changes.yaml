@@ -1,5 +1,5 @@
 - ruleID: spring-boot-2.x-to-3.0-webapp-changes-00000
-  category: optional
+  category: mandatory
   effort: 1
   labels:
     - konveyor.io/source=spring-boot2
@@ -8,15 +8,15 @@
     builtin.filecontent:
       filePattern: ".*\\.properties"
       pattern: server\.max-http-header-size
-  description: 'server.max-http-header-size has been deprecated'
+  description: 'server.max-http-header-size has been removed'
   message: |
     Previously, the `server.max-http-header-size` was treated inconsistently across the four supported embedded web
     servers. When using Jetty, Netty, or Undertow it would configure the max HTTP request header size.
     When using Tomcat it would configure the max HTTP request and response header sizes.
 
-    To address this inconsistency, `server.max-http-header-size` has been deprecated and a replacement,
-    `server.max-http-request-header-size`, has been introduced. Both properties now only apply to the request header
-    size, irrespective of the underlying web server.
+    `server.max-http-header-size` was deprecated in Spring Boot 3.0 and removed in Spring Boot 3.2.
+    Use `server.max-http-request-header-size`, which applies to the request header size irrespective
+    of the underlying web server.
 
     To limit the max header size of an HTTP response on Tomcat or Jetty (the only two servers that support such
     a setting), use a `WebServerFactoryCustomizer`.
@@ -24,6 +24,8 @@
   links:
     - title: 'Spring Boot 3.0 Migration Guide - Web application changes'
       url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#servermax-http-header-size
+    - title: 'Spring Boot 3.2 Configuration Changelog'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.2-Configuration-Changelog
 
 
 - ruleID: spring-boot-2.x-to-3.0-webapp-changes-00010
@@ -57,15 +59,18 @@
     or:
     - java.dependency:
         name: org.eclipse.jetty.jetty-server
-        upperbound: 10.99.99
+        upperbound: 11.99.99
     - java.dependency:
         name: org.eclipse.jetty.jetty-webapp
-        upperbound: 10.99.99
-  description: Jetty must be upgraded to version 11+ for Spring Boot 3.0
-  message: |
-    Spring Boot 3.0 is compatible with Jetty 11+. Note: Jetty does not yet support
-    Servlet 6.0. To use Jetty with Spring Boot 3.0, you may need to downgrade the
-    Servlet API to 5.0 using the `jakarta.servlet.version` property (see migration guide).
+        upperbound: 11.99.99
+  description: Jetty must be upgraded to version 12 for Spring Boot 3.2+
+  message: |-
+    Spring Boot 3.2 supports Jetty 12, which supports the Servlet 6.0 API, aligning it with
+    Tomcat and Undertow. Due to significant API differences between Jetty 11 and Jetty 12,
+    Jetty 11 is no longer supported as an embedded web server: Spring Boot 3.5 manages
+    Jetty 12.0.x. When upgrading, remove any override of the Servlet API version (for
+    example the `jakarta.servlet.version` property pinned to 5.0) that was needed to run
+    Jetty 11 on earlier Spring Boot 3.x releases.
 
     **Migration Steps:**
 
@@ -78,24 +83,17 @@
     </dependency>
     ```
 
-    2. **If using explicit Jetty version:**
-    ```xml
-    <properties>
-        <jetty.version>11.0.15</jetty.version>
-    </properties>
-    ```
-
-    3. **Key Jetty 11 changes:**
-    - All `javax.servlet` → `jakarta.servlet`
+    2. **Key Jetty 12 changes:**
+    - Servlet 6.0 API (`jakarta.servlet` 6.0)
+    - `org.eclipse.jetty.server` core API reworked around `ContextHandler`
     - WebSocket API changes
-    - Some deprecated APIs removed
 
-    **Note:** Ensure all Jetty-related libraries are compatible with Jetty 11.
+    **Note:** Ensure all Jetty-related libraries are compatible with Jetty 12.
   links:
-    - title: 'Spring Boot 3.0 Migration Guide - Jetty'
-      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#jetty
-    - title: 'Jetty 11 Release Notes'
-      url: https://github.com/eclipse/jetty.project/releases/tag/jetty-11.0.0
+    - title: 'Spring Boot 3.2 Release Notes - Jetty 12'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.2-Release-Notes#jetty-12
+    - title: 'Jetty 12 Documentation'
+      url: https://www.eclipse.org/jetty/documentation/
 
 - ruleID: spring-boot-2.x-to-3.0-webapp-changes-00030
   category: potential

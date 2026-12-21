@@ -1,0 +1,460 @@
+- ruleID: spring-boot-3.0-to-3.5-properties-00010
+  category: mandatory
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    builtin.filecontent:
+      pattern: server\.max-http-header-size
+      filePattern: ".*\\.properties"
+  description: server.max-http-header-size was removed in Spring Boot 3.2
+  message: |-
+    `server.max-http-header-size` was deprecated in Spring Boot 3.0 and removed in Spring Boot
+    3.2. Use `server.max-http-request-header-size`, which applies to the request header size
+    irrespective of the underlying web server.
+
+    ```properties
+    # Before
+    server.max-http-header-size=8KB
+    # After
+    server.max-http-request-header-size=8KB
+    ```
+    To limit the max header size of an HTTP response on Tomcat or Jetty (the only two servers
+    that support such a setting), use a `WebServerFactoryCustomizer`.
+  links:
+    - title: 'Spring Boot 3.2 Configuration Changelog'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.2-Configuration-Changelog
+
+- ruleID: spring-boot-3.0-to-3.5-properties-00020
+  category: mandatory
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    builtin.filecontent:
+      pattern: spring\.jta\.atomikos\.
+      filePattern: ".*\\.properties"
+  description: spring.jta.atomikos properties were removed in Spring Boot 3.2
+  message: |-
+    All `spring.jta.atomikos.connectionfactory.*` and `spring.jta.atomikos.datasource.*`
+    configuration properties were removed in Spring Boot 3.2. Configure the Atomikos
+    `AtomikJtaUserTransaction` beans directly in code instead of relying on the removed
+    properties.
+  links:
+    - title: 'Spring Boot 3.2 Configuration Changelog'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.2-Configuration-Changelog
+
+- ruleID: spring-boot-3.0-to-3.5-properties-00030
+  category: mandatory
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    or:
+    - builtin.filecontent:
+        pattern: spring\.liquibase\.labels
+        filePattern: ".*\\.properties"
+    - builtin.filecontent:
+        pattern: "labels:"
+        filePattern: "application.*\\.(yml|yaml)"
+  description: spring.liquibase.labels renamed (Spring Boot 3.2)
+  message: |-
+    The `spring.liquibase.labels` property was removed in Spring Boot 3.2. Use
+    `spring.liquibase.label-filter` instead.
+
+    ```properties
+    # Before
+    spring.liquibase.labels=main
+    # After
+    spring.liquibase.label-filter=main
+    ```
+  links:
+    - title: 'Spring Boot 3.2 Configuration Changelog'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.2-Configuration-Changelog
+
+- ruleID: spring-boot-3.0-to-3.5-properties-00040
+  category: mandatory
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    or:
+    - builtin.filecontent:
+        pattern: management\.metrics\.web\.(client|server)\.request\.metric-name
+        filePattern: ".*\\.properties"
+    - builtin.filecontent:
+        pattern: "metric-name:"
+        filePattern: "application.*\\.(yml|yaml)"
+  description: HTTP request metric-name properties removed (Spring Boot 3.2)
+  message: |-
+    The `management.metrics.web.client.request.metric-name` and
+    `management.metrics.web.server.request.metric-name` properties were removed in Spring Boot
+    3.2, replaced by the Observation API properties:
+
+    ```properties
+    # Before
+    management.metrics.web.server.request.metric-name=http.server.requests
+    management.metrics.web.client.request.metric-name=http.client.requests
+    # After
+    management.observations.http.server.requests.name=http.server.requests
+    management.observations.http.client.requests.name=http.client.requests
+    ```
+  links:
+    - title: 'Spring Boot 3.2 Configuration Changelog'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.2-Configuration-Changelog
+
+- ruleID: spring-boot-3.0-to-3.5-properties-00050
+  category: mandatory
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    builtin.filecontent:
+      pattern: spring\.kafka\.streams\.cache-max-size-buffering
+      filePattern: ".*\\.properties"
+  description: spring.kafka.streams.cache-max-size-buffering removed (Spring Boot 3.3)
+  message: |-
+    `spring.kafka.streams.cache-max-size-buffering` was deprecated in Spring Boot 3.1 and removed
+    in Spring Boot 3.3. Use `spring.kafka.streams.state-store-cache-max-size` instead.
+
+    ```properties
+    # Before
+    spring.kafka.streams.cache-max-size-buffering=1024
+    # After
+    spring.kafka.streams.state-store-cache-max-size=1024
+    ```
+  links:
+    - title: 'Spring Boot 3.3 Configuration Changelog'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.3-Configuration-Changelog
+
+- ruleID: spring-boot-3.0-to-3.5-properties-00060
+  category: mandatory
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    builtin.filecontent:
+      pattern: management\.otlp\.metrics\.export\.resource-attributes
+      filePattern: ".*\\.properties"
+  description: management.otlp.metrics.export.resource-attributes removed (Spring Boot 3.5)
+  message: |-
+    `management.otlp.metrics.export.resource-attributes` was deprecated in Spring Boot 3.2 and
+    removed in Spring Boot 3.5. Use `management.opentelemetry.resource-attributes` instead.
+
+    ```properties
+    # Before
+    management.otlp.metrics.export.resource-attributes=service.name=my-app
+    # After
+    management.opentelemetry.resource-attributes=service.name=my-app
+    ```
+  links:
+    - title: 'Spring Boot 3.5 Configuration Changelog'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.5-Configuration-Changelog
+
+- ruleID: spring-boot-3.0-to-3.5-properties-00070
+  category: mandatory
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    or:
+    - builtin.filecontent:
+        pattern: management\.prometh(us|e)us\.metrics\.export\.pushgateway\.base-url
+        filePattern: ".*\\.properties"
+    - builtin.filecontent:
+        pattern: "base-url:"
+        filePattern: "application.*\\.(yml|yaml)"
+  description: Pushgateway base-url replaced by address (Spring Boot 3.5)
+  message: |-
+    With the Prometheus Pushgateway 1.x client used by Spring Boot 3.5,
+    `management.prometheus.metrics.export.pushgateway.base-url` was removed. Replace it with
+    `management.prometheus.metrics.export.pushgateway.address` and adjust the value to be in the
+    form `host:port`:
+
+    ```properties
+    # Before
+    management.prometheus.metrics.export.pushgateway.base-url=http://localhost:9091
+    # After
+    management.prometheus.metrics.export.pushgateway.address=localhost:9091
+    ```
+    New properties `format`, `scheme`, and `token` are also available; use `token` instead of
+    `username`/`password` for token-based authentication.
+  links:
+    - title: 'Spring Boot 3.5 Release Notes - Prometheus Pushgateway'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.5-Release-Notes#prometheus-pushgateway
+
+- ruleID: spring-boot-3.0-to-3.5-properties-00080
+  category: mandatory
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    builtin.filecontent:
+      pattern: \.enabled\s*=\s*(?i:yes|no|on|off|y|n|1|0)\s*$
+      filePattern: ".*\\.properties"
+  description: .enabled properties must be true or false (Spring Boot 3.5)
+  message: |-
+    Supported values for `.enabled` properties (and other boolean configuration properties) were
+    tightened in Spring Boot 3.5 and are now more consistent: values must be either `true` or
+    `false`. Previous versions would sometimes treat any value other than `false` as enabled.
+
+    ```properties
+    # Before
+    management.endpoint.health.enabled=yes
+    spring.main.lazy-initialization=on
+    # After
+    management.endpoint.health.enabled=true
+    spring.main.lazy-initialization=true
+    ```
+  links:
+    - title: 'Spring Boot 3.5 Release Notes - Using .enabled and Other Boolean Configuration Properties'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.5-Release-Notes#using-enabled-and-other-boolean-configuration-properties
+
+- ruleID: spring-boot-3.0-to-3.5-properties-00090
+  category: optional
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    or:
+    - builtin.filecontent:
+        pattern: management\.endpoints?\.enabled-by-default
+        filePattern: ".*\\.properties"
+    - builtin.filecontent:
+        pattern: management\.endpoint\.[a-z0-9-]+\.enabled
+        filePattern: ".*\\.properties"
+  description: Actuator endpoint enabled properties deprecated in favor of access (Spring Boot 3.4)
+  message: |-
+    Spring Boot 3.4 reworked how access to Actuator endpoints is controlled, replacing the on/off
+    model with a finer-grained access model. The deprecated properties are:
+
+    - `management.endpoints.enabled-by-default` → `management.endpoints.access.default`
+    - `management.endpoint.<id>.enabled` → `management.endpoint.<id>.access`
+
+    Supported access values are `none` (disabled), `read-only`, and `unrestricted`. A new
+    property `management.endpoints.access.max-permitted` lets an operator cap the permitted level.
+
+    ```properties
+    # Before
+    management.endpoints.enabled-by-default=false
+    management.endpoint.health.enabled=true
+    # After
+    management.endpoints.access.default=none
+    management.endpoint.health.access=unrestricted
+    ```
+  links:
+    - title: 'Spring Boot 3.4 Release Notes - Controlling Access to Actuator Endpoints'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.4-Release-Notes#controlling-access-to-actuator-endpoints
+
+- ruleID: spring-boot-3.0-to-3.5-properties-00100
+  category: potential
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    or:
+    - builtin.filecontent:
+        pattern: management\.endpoints\.web\.exposure\.include\s*=\s*[^\n]*heapdump
+        filePattern: ".*\\.properties"
+  description: heapdump endpoint no longer accessible by default (Spring Boot 3.5)
+  message: |-
+    The `heapdump` Actuator endpoint now defaults to `access=NONE` in Spring Boot 3.5, to reduce
+    the likelihood of a misconfigured application leaking sensitive information. Previously you
+    only needed to expose it; now you must also configure access:
+
+    ```properties
+    management.endpoints.web.exposure.include=heapdump
+    management.endpoint.heapdump.access=unrestricted
+    ```
+  links:
+    - title: 'Spring Boot 3.5 Release Notes - Actuator heapdump Endpoint'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.5-Release-Notes#actuator-heapdump-endpoint
+
+- ruleID: spring-boot-3.0-to-3.5-properties-00110
+  category: optional
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    or:
+    - builtin.filecontent:
+        pattern: spring\.jms\.listener\.(concurrency|acknowledge-mode)
+        filePattern: ".*\\.properties"
+  description: spring.jms.listener properties renamed (Spring Boot 3.2)
+  message: |-
+    JMS listener configuration properties were deprecated in Spring Boot 3.2:
+
+    - `spring.jms.listener.concurrency` → `spring.jms.listener.min-concurrency`
+    - `spring.jms.listener.acknowledge-mode` → `spring.jms.listener.session.acknowledge-mode`
+
+    ```properties
+    # Before
+    spring.jms.listener.concurrency=5
+    spring.jms.listener.acknowledge-mode=client
+    # After
+    spring.jms.listener.min-concurrency=5
+    spring.jms.listener.session.acknowledge-mode=client
+    ```
+  links:
+    - title: 'Spring Boot 3.2 Configuration Changelog'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.2-Configuration-Changelog
+
+- ruleID: spring-boot-3.0-to-3.5-properties-00120
+  category: optional
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    or:
+    - builtin.filecontent:
+        pattern: spring\.flyway\.(oracle-kerberos-cache-file|oracle-sqlplus|oracle-sqlplus-warn|oracle-wallet-location|sql-server-kerberos-login-file)
+        filePattern: ".*\\.properties"
+  description: Flyway vendor-specific properties moved to namespaces (Spring Boot 3.2)
+  message: |-
+    Flyway properties that are managed by an extension moved to a dedicated namespace in Spring
+    Boot 3.2:
+
+    - `spring.flyway.oracle-kerberos-cache-file` → `spring.flyway.oracle.kerberos-cache-file`
+    - `spring.flyway.oracle-sqlplus` → `spring.flyway.oracle.sqlplus`
+    - `spring.flyway.oracle-sqlplus-warn` → `spring.flyway.oracle.sqlplus-warn`
+    - `spring.flyway.oracle-wallet-location` → `spring.flyway.oracle.wallet-location`
+    - `spring.flyway.sql-server-kerberos-login-file` → `spring.flyway.sqlserver.kerberos-login-file`
+  links:
+    - title: 'Spring Boot 3.2 Configuration Changelog'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.2-Configuration-Changelog
+
+- ruleID: spring-boot-3.0-to-3.5-properties-00130
+  category: optional
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    or:
+    - builtin.filecontent:
+        pattern: spring\.mvc\.converters\.preferred-json-mapper
+        filePattern: ".*\\.properties"
+    - builtin.filecontent:
+        pattern: spring\.codec\.(log-request-details|max-in-memory-size)
+        filePattern: ".*\\.properties"
+    - builtin.filecontent:
+        pattern: spring\.gson\.lenient
+        filePattern: ".*\\.properties"
+  description: HTTP converter and codec properties deprecated (Spring Boot 3.4/3.5)
+  message: |-
+    The preferred JSON mapper setting moved from Spring MVC to generic HTTP configuration, and
+    the codec settings moved to the `spring.http.codecs` namespace. Gson's lenient setting was
+    replaced by `strictness`:
+
+    - `spring.mvc.converters.preferred-json-mapper` → `spring.http.converters.preferred-json-mapper` (3.5)
+    - `spring.codec.log-request-details` → `spring.http.codecs.log-request-details` (3.5)
+    - `spring.codec.max-in-memory-size` → `spring.http.codecs.max-in-memory-size` (3.5)
+    - `spring.gson.lenient` → `spring.gson.strictness` (3.4)
+  links:
+    - title: 'Spring Boot 3.5 Release Notes - Deprecations'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.5-Release-Notes#deprecations-in-spring-boot-350
+    - title: 'Spring Boot 3.4 Configuration Changelog'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.4-Configuration-Changelog
+
+- ruleID: spring-boot-3.0-to-3.5-properties-00140
+  category: optional
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    builtin.filecontent:
+      pattern: spring\.groovy\.template\.configuration\.
+      filePattern: ".*\\.properties"
+  description: spring.groovy.template.configuration properties flattened (Spring Boot 3.5)
+  message: |-
+    The `spring.groovy.template.configuration.*` properties were deprecated in Spring Boot 3.5 in
+    favor of new and existing `spring.groovy.template.*` properties. For example:
+
+    - `spring.groovy.template.configuration.cache-templates` → `spring.groovy.template.cache`
+    - `spring.groovy.template.configuration.resource-loader-path` → `spring.groovy.template.resource-loader-path`
+    - `spring.groovy.template.configuration.locale` → `spring.groovy.template.locale`
+
+    See the Spring Boot 3.5 configuration changelog for the complete list.
+  links:
+    - title: 'Spring Boot 3.5 Configuration Changelog'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.5-Configuration-Changelog
+
+- ruleID: spring-boot-3.0-to-3.5-properties-00150
+  category: potential
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    and:
+    - builtin.filecontent:
+        pattern: spring\.data\.redis\.(url|database)
+        filePattern: ".*\\.properties"
+        as: redis-props
+    - builtin.filecontent:
+        pattern: spring\.data\.redis\.database
+        filePattern: "{{redis-props.Filepaths}}"
+    from: redis-props
+  description: spring.data.redis.database ignored when url is set (Spring Boot 3.5)
+  message: |-
+    When `spring.data.redis.url` is configured in Spring Boot 3.5, the Redis database that is
+    used is determined by the URL. If the URL does not specify a database, the default of `0` is
+    used. The `spring.data.redis.database` property is ignored in that case, aligning its
+    behavior with the host, port, username, and password properties.
+
+    If you relied on `spring.data.redis.database` together with `spring.data.redis.url`, encode
+    the database in the URL (`redis://host:port/2`) or remove the redundant property.
+  links:
+    - title: 'Spring Boot 3.5 Release Notes - Redis'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.5-Release-Notes#redis
+
+- ruleID: spring-boot-3.0-to-3.5-properties-00160
+  category: potential
+  effort: 1
+  labels:
+    - konveyor.io/source=spring-boot2
+    - konveyor.io/source=spring-boot3
+    - konveyor.io/target=spring-boot3+
+  when:
+    builtin.filecontent:
+      pattern: management\.endpoint\.health\.group\.[a-z0-9-]+\.(include|exclude)
+      filePattern: ".*\\.properties"
+  description: Health group membership validated at startup (Spring Boot 3.1)
+  message: |-
+    The configured membership of a health group is now validated on startup (Spring Boot 3.1+).
+    If a health indicator that does not exist has been included or excluded, startup will fail.
+
+    Review your `management.endpoint.health.group.<name>.include`/`exclude` settings. This
+    validation can be disabled, restoring the behavior of earlier versions, by setting
+    `management.endpoint.health.validate-group-membership` to `false`.
+  links:
+    - title: 'Spring Boot 3.1 Release Notes - Health Group Membership Validation'
+      url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.1-Release-Notes#health-group-membership-validation
