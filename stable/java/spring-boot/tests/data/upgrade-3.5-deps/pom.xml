@@ -32,7 +32,7 @@
         <dependency>
             <groupId>io.micrometer</groupId>
             <artifactId>micrometer-registry-prometheus-simpleclient</artifactId>
-            <version>1.12.13</version>
+            <version>1.13.15</version>
         </dependency>
         <!-- old Pushgateway client: replaced in 3.5 -->
         <dependency>
@@ -91,7 +91,7 @@
         <dependency>
             <groupId>io.micrometer</groupId>
             <artifactId>micrometer-core</artifactId>
-            <version>1.12.13</version>
+            <version>1.13.15</version>
         </dependency>
     </dependencies>
 </project>
